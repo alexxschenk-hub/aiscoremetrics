@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:28:43.258Z",
+  "updatedAt": "2026-12-06T13:39:33.062Z",
   "region": "germany",
   "prices": {
     "4090": {
@@ -7,7 +7,7 @@
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T07:20:05.466Z",
+      "asOf": "2026-12-06T06:37:33.914Z",
       "url": "https://gpuprix.com/germany/gpus/geforce-rtx-4090"
     },
     "5070": {
@@ -15,15 +15,15 @@
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:39.172Z",
+      "asOf": "2026-12-06T08:18:40.454Z",
       "url": "https://gpuprix.com/germany/gpus/geforce-rtx-5070"
     },
     "5080": {
-      "price": 1720,
+      "price": 1756,
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:31.553Z",
+      "asOf": "2026-12-06T08:19:13.093Z",
       "url": "https://gpuprix.com/germany/gpus/geforce-rtx-5080"
     },
     "5090": {
@@ -38,7 +38,7 @@
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:26.839Z",
+      "asOf": "2026-12-06T08:19:13.651Z",
       "url": "https://gpuprix.com/germany/gpus/geforce-rtx-5060-ti-16gb"
     },
     "5070ti": {
@@ -46,15 +46,15 @@
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:38.735Z",
+      "asOf": "2026-12-06T08:19:15.129Z",
       "url": "https://gpuprix.com/germany/gpus/geforce-rtx-5070-ti"
     },
     "p4000": {
-      "price": 2509,
+      "price": 2950,
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:33.535Z",
+      "asOf": "2026-12-06T07:40:57.800Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-pro-4000-blackwell"
     },
     "p4500": {
@@ -69,7 +69,7 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:32.711Z",
+      "asOf": "2026-12-06T07:40:57.510Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-pro-5000-blackwell"
     },
     "p6000": {
@@ -77,23 +77,23 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:34.321Z",
+      "asOf": "2026-12-06T07:40:58.085Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-pro-6000-blackwell"
     },
     "rx9060xt": {
-      "price": 524,
+      "price": 618,
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:39.678Z",
+      "asOf": "2026-12-06T08:17:56.844Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-rx-9060-xt-16gb"
     },
     "rx9070": {
-      "price": 1046,
+      "price": 879,
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:37.711Z",
+      "asOf": "2026-12-06T08:17:51.309Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-rx-9070"
     },
     "rx9070xt": {
@@ -101,7 +101,7 @@
       "metric": "instock",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:39.944Z",
+      "asOf": "2026-12-06T08:17:55.311Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-rx-9070-xt"
     },
     "rx7900xtx": {
@@ -109,15 +109,15 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:39.242Z",
+      "asOf": "2026-12-06T05:52:41.750Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-rx-7900-xtx"
     },
     "r9700": {
-      "price": 2306,
+      "price": 2470,
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:34.788Z",
+      "asOf": "2026-12-06T07:06:38.643Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-ai-pro-r9700"
     },
     "p2000": {
@@ -125,7 +125,7 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:33.292Z",
+      "asOf": "2026-12-06T07:06:35.425Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-pro-2000-blackwell"
     },
     "p5000x72": {
@@ -133,7 +133,7 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T11:01:32.413Z",
+      "asOf": "2026-12-06T07:06:33.492Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-pro-5000-blackwell-72gb"
     },
     "a4000ada": {
@@ -141,15 +141,15 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T05:20:23.785Z",
+      "asOf": "2026-12-06T05:57:40.024Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-4000-ada-generation"
     },
     "a5000ada": {
-      "price": 3967,
+      "price": 3888,
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T05:20:16.265Z",
+      "asOf": "2026-12-06T05:57:50.599Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-5000-ada-generation"
     },
     "a6000ada": {
@@ -157,7 +157,7 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T04:58:15.572Z",
+      "asOf": "2026-12-06T07:40:55.240Z",
       "url": "https://gpuprix.com/germany/gpus/rtx-6000-ada-generation"
     },
     "w7800": {
@@ -165,7 +165,7 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T05:16:03.915Z",
+      "asOf": "2026-12-06T05:58:30.194Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-pro-w7800"
     },
     "w7800x48": {
@@ -181,7 +181,7 @@
       "metric": "low",
       "source": "gpuprix",
       "region": "germany",
-      "asOf": "2026-12-05T05:16:37.182Z",
+      "asOf": "2026-12-06T05:58:24.277Z",
       "url": "https://gpuprix.com/germany/gpus/radeon-pro-w7900"
     }
   }
