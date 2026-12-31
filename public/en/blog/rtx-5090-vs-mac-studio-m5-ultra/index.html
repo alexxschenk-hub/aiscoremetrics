@@ -486,6 +486,7 @@ tbody tr:hover { background: var(--accent-soft); }
 .gain-value { font-size:18px !important; overflow-wrap:anywhere; }
 .evidence-badge { display:inline-block; color:var(--muted); font-size:11px; font-weight:400; line-height:1.5; margin-top:6px; }
 </style>
+<link rel="stylesheet" href="/assets/shell.css">
 <link rel="preload" href="/assets/late.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/late.css"></noscript>
 <link rel="stylesheet" href="/assets/print.css" media="print">
@@ -542,19 +543,23 @@ tbody tr:hover { background: var(--accent-soft); }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#inhalt">Skip to content</a>
+<div class="appbar"><div class="appbar-in">
+  <a class="brand" href="/en/" aria-label="AI Score Metrics – Go to start page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" fill="var(--accent)"/><path d="M11 21v-4M16 21V11M21 21v-7" stroke="var(--surface)" stroke-width="2.600" stroke-linecap="round"/><path d="M11 5V2M16 5V2M21 5V2M11 30v-3M16 30v-3M21 30v-3M5 11H2M5 16H2M5 21H2M30 11h-3M30 16h-3M30 21h-3" stroke="var(--accent)" stroke-width="1.800" stroke-linecap="round"/></svg>AI Score Metrics</a>
+  <nav class="topnav" aria-label="Main navigation"><a href="/en/" data-tab="home">Start</a><a href="/en/#advisor" data-tab="adv">Advisor</a><a href="/en/#ranking" data-tab="all">Ranking</a><a href="/en/#compare" data-tab="cmp">Compare</a><a href="/en/blog/" aria-current="page">Blog</a></nav>
+  <button class="burger" type="button" data-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</div></div>
+<nav class="tabbar" aria-label="Quick access"><a href="/en/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg>Start</a><a href="/en/#advisor" data-tab="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.600 8.400l-2.100 5.100-5.100 2.100 2.100-5.100z"/></svg>Advisor</a><a href="/en/#ranking" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4.500v6M9.750 20V5h4.500v15M15.500 20V10H20v10M2.500 20h19"/></svg>Ranking</a><a href="/en/#compare" data-tab="cmp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6.500" height="14" rx="1.800"/><rect x="14.500" y="5" width="6.500" height="14" rx="1.800"/><path d="M12 3v18"/></svg>Compare</a><button type="button" data-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></nav>
+<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-in">
+  <div class="menu-top"><span>Menu</span><button class="menu-x" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="menu-main" aria-label="Main navigation"><a href="/en/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><span><b>Start</b><small>Will it run on mine?</small></span></a><a href="/en/#advisor" data-tab="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.600 8.400l-2.100 5.100-5.100 2.100 2.100-5.100z"/></svg><span><b>Buying advisor</b><small>4 questions, 3 picks</small></span></a><a href="/en/#ranking" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4.500v6M9.750 20V5h4.500v15M15.500 20V10H20v10M2.500 20h19"/></svg><span><b>Ranking</b><small>All devices by speed</small></span></a><a href="/en/#compare" data-tab="cmp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6.500" height="14" rx="1.800"/><rect x="14.500" y="5" width="6.500" height="14" rx="1.800"/><path d="M12 3v18"/></svg><span><b>Compare</b><small>Two devices head to head</small></span></a></nav>
+  <nav class="menu-more" aria-label="Info pages"><a href="/en/blog/" aria-current="page">Blog</a><a href="/en/prices/">Prices</a><a href="/en/glossary/">Glossary</a><a href="/en/faq/">FAQ</a><a href="/en/methodology/">Methodology</a><a href="/en/about/">About</a></nav>
+  <div class="menu-set"><button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark Mode"><span class="theme-label">Dark Mode</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>
+    <div class="seg small" id="lang" role="group" aria-label="Language"><a href="/blog/rtx-5090-vs-mac-studio-m5-ultra/" data-id="de" hreflang="de" lang="de">DE</a><a href="/en/blog/rtx-5090-vs-mac-studio-m5-ultra/" data-id="en" hreflang="en" lang="en" aria-current="page">EN</a></div></div>
+  <div class="menu-legal"><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a></div>
+</div></dialog>
+<div class="wrap" id="inhalt">
   <header>
-    <div class="toprow">
-      <div class="eyebrow">AI Score Metrics</div>
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-          <span class="theme-label">Dark Mode</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span>
-        </button>
-      <div class="seg small" id="lang" role="group" aria-label="Sprache / Language">
-        <a href="/blog/rtx-5090-vs-mac-studio-m5-ultra/" data-id="de" hreflang="de" lang="de">DE</a><a href="/en/blog/rtx-5090-vs-mac-studio-m5-ultra/" data-id="en" hreflang="en" lang="en" aria-current="page">EN</a>
-      </div>
-      </div>
-    </div>
     <h1>RTX 5090 vs Mac Studio M5 Ultra – Which Is Worth It for AI?</h1>
     <p class="post-meta"><time datetime="2026-10-28">28 October 2026</time> · updated <time datetime="2026-12-31">31 December 2026</time> · 3 min read</p>
     <div class="page-top"><a class="back-btn" href="/en/blog/">← All articles</a><nav class="toc" aria-label="Contents"><span class="lab">Contents</span><a href="#key-specs">Key specs</a><a href="#models-up-to-32-gb-the-5090-is-almost-twice-as-fast">Models up to 32 GB: the 5090 is almost twice as fast</a><a href="#large-models-only-the-mac-wins-here">Large models: only the Mac wins here</a><a href="#images-and-video">Images and video</a><a href="#power-noise-everyday-use">Power, noise, everyday use</a><a href="#verdict-which-is-worth-it">Verdict: which is worth it?</a></nav></div>
@@ -640,6 +645,7 @@ tbody tr:hover { background: var(--accent-soft); }
     <p class="foot-upd">Prices updated: <time data-updated>–</time></p>
   </footer>
 </div>
+<script src="/assets/shell.js"></script>
 <script>
 // Datum der letzten Preisaktualisierung (Methodik → Datenstand)
 (() => { const el = document.querySelectorAll("[data-updated]"); if (!el.length) return;

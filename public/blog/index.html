@@ -509,6 +509,7 @@ tbody tr:hover { background: var(--accent-soft); }
 .gain-value { font-size:18px !important; overflow-wrap:anywhere; }
 .evidence-badge { display:inline-block; color:var(--muted); font-size:11px; font-weight:400; line-height:1.5; margin-top:6px; }
 </style>
+<link rel="stylesheet" href="/assets/shell.css">
 <link rel="preload" href="/assets/late.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/late.css"></noscript>
 <link rel="stylesheet" href="/assets/print.css" media="print">
@@ -565,19 +566,23 @@ tbody tr:hover { background: var(--accent-soft); }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<div class="appbar"><div class="appbar-in">
+  <a class="brand" href="/" aria-label="AI Score Metrics – Zur Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" fill="var(--accent)"/><path d="M11 21v-4M16 21V11M21 21v-7" stroke="var(--surface)" stroke-width="2.600" stroke-linecap="round"/><path d="M11 5V2M16 5V2M21 5V2M11 30v-3M16 30v-3M21 30v-3M5 11H2M5 16H2M5 21H2M30 11h-3M30 16h-3M30 21h-3" stroke="var(--accent)" stroke-width="1.800" stroke-linecap="round"/></svg>AI Score Metrics</a>
+  <nav class="topnav" aria-label="Hauptnavigation"><a href="/" data-tab="home">Start</a><a href="/#berater" data-tab="adv">Berater</a><a href="/#ranking" data-tab="all">Ranking</a><a href="/#vergleich" data-tab="cmp">Vergleich</a><a href="/blog/" aria-current="page">Blog</a></nav>
+  <button class="burger" type="button" data-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button>
+</div></div>
+<nav class="tabbar" aria-label="Schnellzugriff"><a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg>Start</a><a href="/#berater" data-tab="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.600 8.400l-2.100 5.100-5.100 2.100 2.100-5.100z"/></svg>Berater</a><a href="/#ranking" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4.500v6M9.750 20V5h4.500v15M15.500 20V10H20v10M2.500 20h19"/></svg>Ranking</a><a href="/#vergleich" data-tab="cmp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6.500" height="14" rx="1.800"/><rect x="14.500" y="5" width="6.500" height="14" rx="1.800"/><path d="M12 3v18"/></svg>Vergleich</a><button type="button" data-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menü</button></nav>
+<dialog class="menu" id="menu" aria-label="Menü"><div class="menu-in">
+  <div class="menu-top"><span>Menü</span><button class="menu-x" type="button" data-menu-close aria-label="Menü schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="menu-main" aria-label="Hauptnavigation"><a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><span><b>Start</b><small>Läuft das bei mir?</small></span></a><a href="/#berater" data-tab="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.600 8.400l-2.100 5.100-5.100 2.100 2.100-5.100z"/></svg><span><b>Kaufberater</b><small>4 Fragen, 3 Empfehlungen</small></span></a><a href="/#ranking" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h4.500v6M9.750 20V5h4.500v15M15.500 20V10H20v10M2.500 20h19"/></svg><span><b>Ranking</b><small>Alle Geräte nach Tempo</small></span></a><a href="/#vergleich" data-tab="cmp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6.500" height="14" rx="1.800"/><rect x="14.500" y="5" width="6.500" height="14" rx="1.800"/><path d="M12 3v18"/></svg><span><b>Vergleich</b><small>Zwei Geräte gegeneinander</small></span></a></nav>
+  <nav class="menu-more" aria-label="Info-Seiten"><a href="/blog/" aria-current="page">Blog</a><a href="/preise/">Preise</a><a href="/glossar/">Glossar</a><a href="/faq/">FAQ</a><a href="/methodik/">Methodik</a><a href="/ueber/">Über</a></nav>
+  <div class="menu-set"><button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark Mode"><span class="theme-label">Dark Mode</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>
+    <div class="seg small" id="lang" role="group" aria-label="Sprache"><a href="/blog/" data-id="de" hreflang="de" lang="de" aria-current="page">DE</a><a href="/en/blog/" data-id="en" hreflang="en" lang="en">EN</a></div></div>
+  <div class="menu-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
+</div></dialog>
+<div class="wrap" id="inhalt">
   <header>
-    <div class="toprow">
-      <div class="eyebrow">AI Score Metrics</div>
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-          <span class="theme-label">Dark Mode</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span>
-        </button>
-      <div class="seg small" id="lang" role="group" aria-label="Sprache / Language">
-        <a href="/blog/" data-id="de" hreflang="de" lang="de" aria-current="page">DE</a><a href="/en/blog/" data-id="en" hreflang="en" lang="en">EN</a>
-      </div>
-      </div>
-    </div>
     <h1>Blog: Hardware für lokale KI</h1>
     <p class="lede">Kaufberatung und Hardware-Vergleiche für lokale KI. Die Zahlen stammen aus dem Rechner auf dieser Seite oder aus den im Artikel genannten Quellen.</p>
     <div class="page-top"><a class="back-btn" href="/">← Zurück zum Rechner</a><div class="toc"><a href="/feed.xml">RSS-Feed</a></div></div>
@@ -605,6 +610,7 @@ tbody tr:hover { background: var(--accent-soft); }
     <p class="foot-upd">Preise aktualisiert: <time data-updated>–</time></p>
   </footer>
 </div>
+<script src="/assets/shell.js"></script>
 <script>
 // Datum der letzten Preisaktualisierung (Methodik → Datenstand)
 (() => { const el = document.querySelectorAll("[data-updated]"); if (!el.length) return;

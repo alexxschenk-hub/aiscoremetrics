@@ -140,8 +140,8 @@ function tString(src, key, lang) {
   return all[lang === "de" ? 0 : 1];
 }
 function fillStatic(src, lang) {
-  for (const key of ["eyebrow", "h1sub", "lede"]) {
-    const re = new RegExp(`(<[a-z0-9]+ class="[^"]*" data-i="${key}">)[\\s\\S]*?(</(?:div|span|p)>)`);
+  for (const key of ["h1home", "lede", "qDev", "qLlm", "gUnit", "tAdv", "tAdvS", "tCmp", "tCmpS", "tAll", "tAllS"]) {
+    const re = new RegExp(`(<[a-z0-9]+ class="[^"]*" data-i="${key}">)[\\s\\S]*?(</(?:div|span|p|b|small)>)`);
     if (!re.test(src)) throw new Error(`Element data-i="${key}" fehlt`);
     src = src.replace(re, (_, a, b) => `${a}${esc(tString(src, key, lang))}${b}`);
   }
@@ -198,6 +198,38 @@ function buyBox(ids, lang) {
       <p class="hint">${AFF_NOTE[lang]}</p>
     </section>`;
 }
+
+// Hülle aller Seiten: Kopfzeile, Menü und Daumenleiste. app = Rechnerseite (Reiter wechseln ohne Neuladen)
+const ICO = {
+  home: '<path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>', adv: '<circle cx="12" cy="12" r="9"/><path d="M15.600 8.400l-2.100 5.100-5.100 2.100 2.100-5.100z"/>', all: '<path d="M4 20v-6h4.500v6M9.750 20V5h4.500v15M15.500 20V10H20v10M2.500 20h19"/>',
+  cmp: '<rect x="3" y="5" width="6.500" height="14" rx="1.800"/><rect x="14.500" y="5" width="6.500" height="14" rx="1.800"/><path d="M12 3v18"/>', menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const ico = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const SHELL = {
+  de: { skip: "Zum Inhalt", menu: "Menü", close: "Menü schließen", home: "Zur Startseite", nav: "Hauptnavigation", tabs: "Schnellzugriff", lang: "Sprache", v: [["home", "Start", "Start", "Läuft das bei mir?", ""], ["adv", "Berater", "Kaufberater", "4 Fragen, 3 Empfehlungen", "#berater"], ["all", "Ranking", "Ranking", "Alle Geräte nach Tempo", "#ranking"], ["cmp", "Vergleich", "Vergleich", "Zwei Geräte gegeneinander", "#vergleich"]] },
+  en: { skip: "Skip to content", menu: "Menu", close: "Close menu", home: "Go to start page", nav: "Main navigation", tabs: "Quick access", lang: "Language", v: [["home", "Start", "Start", "Will it run on mine?", ""], ["adv", "Advisor", "Buying advisor", "4 questions, 3 picks", "#advisor"], ["all", "Ranking", "Ranking", "All devices by speed", "#ranking"], ["cmp", "Compare", "Compare", "Two devices head to head", "#compare"]] }
+};
+function shell(lang, current, hrefs, app = false) {
+  const t = SHELL[lang], base = lang === "de" ? "/" : "/en/", cur = (on) => on ? ' aria-current="page"' : "";
+  const a = (v, inner, cls = "") => `<a href="${base}${v[4]}" data-tab="${v[0]}"${app ? ` data-go="${v[0]}"` : ""}${cls}${cur(app && v[0] === "home")}>${inner}</a>`;
+  const page = (href, text, on) => `<a href="${href}"${cur(on)}>${esc(text)}</a>`, P = (k) => `/${pageOf(k, lang).slug}/`;
+  return `<a class="skip" href="#inhalt">${t.skip}</a>
+<div class="appbar"><div class="appbar-in">
+  <a class="brand" href="${base}"${app ? ' data-go="home"' : ""} aria-label="AI Score Metrics – ${t.home}"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" fill="var(--accent)"/><path d="M11 21v-4M16 21V11M21 21v-7" stroke="var(--surface)" stroke-width="2.600" stroke-linecap="round"/><path d="M11 5V2M16 5V2M21 5V2M11 30v-3M16 30v-3M21 30v-3M5 11H2M5 16H2M5 21H2M30 11h-3M30 16h-3M30 21h-3" stroke="var(--accent)" stroke-width="1.800" stroke-linecap="round"/></svg>AI Score Metrics</a>
+  <nav class="topnav" aria-label="${t.nav}">${t.v.map((v) => a(v, v[1])).join("")}${page(`/${blogSlug(lang)}/`, "Blog", current === "blog")}</nav>
+  <button class="burger" type="button" data-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="${t.menu}">${ico("menu")}<span>${t.menu}</span></button>
+</div></div>
+<nav class="tabbar" aria-label="${t.tabs}">${t.v.map((v) => a(v, ico(v[0]) + v[1])).join("")}<button type="button" data-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">${ico("menu")}${t.menu}</button></nav>
+<dialog class="menu" id="menu" aria-label="${t.menu}"><div class="menu-in">
+  <div class="menu-top"><span>${t.menu}</span><button class="menu-x" type="button" data-menu-close aria-label="${t.close}">${ico("x")}</button></div>
+  <nav class="menu-main" aria-label="${t.nav}">${t.v.map((v) => a(v, `${ico(v[0])}<span><b>${v[2]}</b><small>${v[3]}</small></span>`)).join("")}</nav>
+  <nav class="menu-more" aria-label="${UI[lang].nav}">${page(`/${blogSlug(lang)}/`, "Blog", current === "blog")}${page(`/${pricesSlug(lang)}/`, UI[lang].prices, current === "prices")}${page(P("glossary"), pageOf("glossary", lang).title, current === "glossary")}${page(P("faq"), "FAQ", current === "faq")}${page(P("methodology"), pageOf("methodology", lang).title, current === "methodology")}${page(P("about"), lang === "de" ? "Über" : "About", current === "about")}</nav>
+  <div class="menu-set"><button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark Mode"><span class="theme-label">Dark Mode</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>
+    <div class="seg small" id="lang" role="group" aria-label="${t.lang}"><a href="${hrefs.de}" data-id="de" hreflang="de" lang="de"${cur(lang === "de")}>DE</a><a href="${hrefs.en}" data-id="en" hreflang="en" lang="en"${cur(lang === "en")}>EN</a></div></div>
+  <div class="menu-legal">${PAGES.filter((p) => p.legal).map((p) => page(`/${p[lang].slug}/`, p[lang].title, current === p.key)).join("")}</div>
+</div></dialog>`;
+}
+// Neueste Artikel auf der Startseite
+const homePosts = (lang) => `  <section class="panel only-home"><h2 class="sec-h"><span>${lang === "de" ? "Neu im Blog" : "Latest from the blog"}</span></h2><div class="posts">${posts[lang].slice(0, 3).map((p) => `<a href="${postPath(p)}">${esc(p.title)}<small>${fmtDate(p.date, lang)}</small></a>`).join("")}</div></section>\n`;
 
 function footNav(lang, current) {
   const u = UI[lang], link = (href, text, cur) => `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
@@ -294,19 +326,9 @@ ${head}${assets}<style>
 </style>
 </head>
 <body>
-<div class="wrap">
+${shell(lang, current, hrefs)}
+<div class="wrap" id="inhalt">
   <header>
-    <div class="toprow">
-      <div class="eyebrow">AI Score Metrics</div>
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-          <span class="theme-label">Dark Mode</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span>
-        </button>
-      <div class="seg small" id="lang" role="group" aria-label="Sprache / Language">
-        <a href="${hrefs.de}" data-id="de" hreflang="de" lang="de"${lang === "de" ? ' aria-current="page"' : ""}>DE</a><a href="${hrefs.en}" data-id="en" hreflang="en" lang="en"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
-      </div>
-      </div>
-    </div>
     <h1>${esc(h1)}</h1>
     ${top}
   </header>
@@ -317,6 +339,7 @@ ${body}
 ${footNav(lang, current)}
   </footer>
 </div>
+<script src="/assets/shell.js"></script>
 <script>
 // Datum der letzten Preisaktualisierung (Methodik → Datenstand)
 (() => { const el = document.querySelectorAll("[data-updated]"); if (!el.length) return;
@@ -552,6 +575,8 @@ function page(lang) {
   out = out.replace(/<html lang="[a-z]+">/, `<html lang="${lang}">`);
   out = replaceBetween(out, "meta", metaBlock(lang));
   out = replaceBetween(out, "footnav", footNav(lang, null));
+  out = replaceBetween(out, "shell", shell(lang, null, { de: "/", en: "/en/" }, true) + "\n");
+  out = replaceBetween(out, "homeposts", homePosts(lang));
   out = fillStatic(out, lang);
   return { out };
 }
