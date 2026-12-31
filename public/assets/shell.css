@@ -274,3 +274,15 @@ body[data-app]:not(.v-home) h1 { font-size: clamp(28px, 7vw, 40px); }
 .wrap .px-ctl .seg { flex-wrap: wrap; }
 @media (max-width: 760px) { .v-all #summary { display: none; } .v-one #check .acts2 a { grid-column: 1 / -1; } }
 #px-chart { max-width: 100%; }
+
+/* Grafiken in Artikeln */
+.fig { margin: 6px 0 4px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); min-width: 0; }
+.fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; font-family: var(--f-body); }
+.fig figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-align: center; }
+.fig text { fill: var(--ink); font-size: 13px; } .fig .h { font-weight: 700; font-size: 14px; } .fig .c, .fig .cw, .fig .c2 { font-weight: 600; } .fig .c2 { font-size: 11.5px; }
+.fig .s { fill: var(--muted); font-size: 12px; } .fig .sw { font-size: 12px; } .fig .cw, .fig .sw { fill: var(--surface); } .fig .n { font: 600 12px var(--f-mono); } .fig .ax { fill: var(--muted); font: 400 11px var(--f-mono); }
+.fig .b { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; } .fig .m1 { fill: var(--accent); } .fig .m2 { fill: var(--accent-soft); stroke: var(--accent); } .fig .m3 { fill: var(--warn); }
+.fig .ln { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; } .fig .dash { stroke-dasharray: 5 4; } .fig .gr { stroke: var(--line); }
+.fig .l1, .fig .l2 { fill: none; stroke-width: 3; stroke-linejoin: round; stroke: var(--accent); } .fig .l2 { stroke: var(--warn); } .fig .l1d { fill: var(--accent); } .fig .l2d { fill: var(--warn); }
+.formula { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .wrap .tablebox.fit table { min-width: 0; width: 100%; } .wrap .tablebox.fit th, .wrap .tablebox.fit td { padding-inline: 8px; white-space: normal; font-size: 13.5px; } .wrap .tablebox.fit th { font-size: 11px; letter-spacing: 0; text-transform: none; } }

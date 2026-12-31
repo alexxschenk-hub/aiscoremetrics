@@ -188,7 +188,7 @@ const AFF_NOTE = {
 };
 // Kasten mit Partnerlinks für Blog und Preisverlauf; leer, solange kein Tag eingetragen ist
 const POST_DEVICES = { "best-gpu": ["5060ti", "rx9070xt", "5070ti", "5090"], vram: ["5060ti", "5070ti", "rx7900xtx", "5090"], "5090-vs-m5-ultra": ["5090", "m5u96"], "dgx-spark": ["dgx-spark-128", "m5max"],
-  "qwen4-hardware": ["rx7900xtx", "5090", "r9700"], "glimmer-vs-qwen4": ["rx7900xtx", "5090", "r9700"] };
+  "qwen4-hardware": ["rx7900xtx", "5090", "r9700"], "glimmer-vs-qwen4": ["rx7900xtx", "5090", "r9700"], mlx: ["m5max", "m5u96"] };
 function buyBox(ids, lang) {
   if (!affiliate.tag || !ids.length) return "";
   const links = ids.map((id) => { const d = devices.find((x) => x.id === id); if (!d) throw new Error(`Partnerlink: Gerät ${id} unbekannt`);
@@ -229,7 +229,7 @@ function shell(lang, current, hrefs, app = false) {
 </div></dialog>`;
 }
 // Neueste Artikel auf der Startseite
-const homePosts = (lang) => `  <section class="panel only-home"><h2 class="sec-h"><span>${lang === "de" ? "Neu im Blog" : "Latest from the blog"}</span></h2><div class="posts">${posts[lang].slice(0, 3).map((p) => `<a href="${postPath(p)}">${esc(p.title)}<small>${fmtDate(p.date, lang)}</small></a>`).join("")}</div></section>`;
+const homePosts = (lang) => `  <section class="panel only-home"><h2 class="sec-h"><span>${lang === "de" ? "Neu im Blog" : "Latest from the blog"}</span></h2><div class="posts">${posts[lang].slice(0, 3).map((p) => `<a href="${postPath(p)}">${esc(p.title)}<small>${postDate(p)}</small></a>`).join("")}</div></section>`;
 
 function footNav(lang, current) {
   const u = UI[lang], link = (href, text, cur) => `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
@@ -393,12 +393,14 @@ function loadPosts(lang) {
     const meta = JSON.parse(m[1]);
     for (const k of ["key", "slug", "title", "desc", "date"]) if (!meta[k]) throw new Error(`Feld ${k} fehlt in content/blog/${lang}/${f}`);
     return { ...meta, lang, body: src.slice(m[0].length).trim() };
-  }).sort((a, b) => b.date.localeCompare(a.date) || (a.order ?? 0) - (b.order ?? 0));
+  }).sort((a, b) => (b.asOf || b.date).localeCompare(a.asOf || a.date) || (a.order ?? 0) - (b.order ?? 0));
 }
 const posts = { de: loadPosts("de"), en: loadPosts("en") };
 for (const p of posts.de) if (!posts.en.some((x) => x.key === p.key)) throw new Error(`Blogartikel ${p.key} fehlt auf Englisch`);
 for (const p of posts.en) if (!posts.de.some((x) => x.key === p.key)) throw new Error(`Blogartikel ${p.key} fehlt auf Deutsch`);
 const postPath = (p) => `/${blogSlug(p.lang)}/${p.slug}/`;
+// asOf = inhaltlicher Stand eines Artikels. Wird statt des Datums angezeigt und bestimmt die Reihenfolge; datePublished bleibt der echte Tag der Veröffentlichung
+const postDate = (p) => p.asOf ? `<time datetime="${p.asOf}">${p.lang === "de" ? "Stand:" : "As of"} ${fmtDate(p.asOf, p.lang)}</time>` : `<time datetime="${p.date}">${fmtDate(p.date, p.lang)}</time>`;
 const twin = (p) => posts[p.lang === "de" ? "en" : "de"].find((x) => x.key === p.key);
 const fmtDate = (iso, lang) => new Date(iso + "T12:00:00Z").toLocaleDateString(BLOG_UI[lang].locale, { day: "numeric", month: "long", year: "numeric" });
 function shortLinks(body, lang) {
@@ -440,7 +442,7 @@ function blogPost(p) {
     </section>`;
   return layout({ lang, title: `${p.title} | AI Score Metrics`, desc: p.desc, urls, hrefs: { [lang]: postPath(p), [o.lang]: postPath(o) },
     head: `<meta property="article:published_time" content="${p.date}">\n${ldScript(ld)}\n`, h1: p.title,
-    top: `<p class="post-meta"><time datetime="${p.date}">${fmtDate(p.date, lang)}</time>${p.updated ? ` · ${lang === "de" ? "aktualisiert am" : "updated"} <time datetime="${p.updated}">${fmtDate(p.updated, lang)}</time>` : ""} · ${b.read(mins)}</p>
+    top: `<p class="post-meta">${postDate(p)}${p.updated ? ` · ${lang === "de" ? "aktualisiert am" : "updated"} <time datetime="${p.updated}">${fmtDate(p.updated, lang)}</time>` : ""} · ${b.read(mins)}</p>
     <div class="page-top"><a class="back-btn" href="/${blogSlug(lang)}/">${esc(b.all)}</a>${tocNav(sections, lang)}</div>`,
     cls: "blog", body: `${body}\n    ${tail}`, current: "blog" });
 }
@@ -449,7 +451,7 @@ function blogIndex(lang) {
   const ld = { "@context": "https://schema.org", "@type": "Blog", name: `AI Score Metrics – ${b.title}`, description: b.desc, inLanguage: lang, url: urls[lang],
     blogPost: posts[lang].map((p) => ({ "@type": "BlogPosting", headline: p.title, url: SITE + postPath(p), datePublished: p.date })) };
   const cards = posts[lang].map((p) => `      <a class="post-card" href="${postPath(p)}"><span class="ico" aria-hidden="true">${p.icon || "📝"}</span><h2>${esc(p.title)}</h2>
-        <p class="post-meta"><time datetime="${p.date}">${fmtDate(p.date, lang)}</time></p><p>${esc(p.desc)}</p><span class="more">${esc(b.more)}</span></a>`).join("\n");
+        <p class="post-meta">${postDate(p)}</p><p>${esc(p.desc)}</p><span class="more">${esc(b.more)}</span></a>`).join("\n");
   return layout({ lang, title: `${b.h1} | AI Score Metrics`, desc: b.desc, urls, hrefs: { de: "/blog/", en: "/en/blog/" }, ogType: "website",
     head: `${ldScript(ld)}\n`, h1: b.h1,
     top: `<p class="lede">${esc(b.intro)}</p>\n    <div class="page-top"><a class="back-btn" href="${lang === "de" ? "/" : "/en/"}">${esc(UI[lang].back)}</a><div class="toc"><a href="${feedPath(lang)}">RSS-Feed</a></div></div>`,

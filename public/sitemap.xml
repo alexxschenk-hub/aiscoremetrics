@@ -177,6 +177,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiscoremetrics.com/en/blog/muse-glimmer-1-5-vs-qwen4-35b-a3b/"/>
   </url>
   <url>
+    <loc>https://aiscoremetrics.com/blog/mlx-apple-silicon-erklaert/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiscoremetrics.com/blog/mlx-apple-silicon-erklaert/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/"/>
+  </url>
+  <url>
+    <loc>https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aiscoremetrics.com/blog/mlx-apple-silicon-erklaert/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/"/>
+  </url>
+  <url>
     <loc>https://aiscoremetrics.com/blog/beste-gpu-lokale-llms-2026/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>

@@ -21,6 +21,13 @@
     <description>Meta's Muse Glimmer 1.5 and Qwen4-35B-A3B compared: memory needs, tokens/s, benchmarks and why the faster model does not always finish first.</description>
   </item>
   <item>
+    <title>MLX on the Mac: how Apple's AI framework works</title>
+    <link>https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/en/blog/mlx-apple-silicon-explained/</guid>
+    <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Unified memory, lazy evaluation, 4.5 bits per weight and the Neural Accelerators in the M5: how MLX works and when it beats llama.cpp. With charts and measurements.</description>
+  </item>
+  <item>
     <title>Best GPU for Local LLMs in 2026 – Buying Guide</title>
     <link>https://aiscoremetrics.com/en/blog/best-gpu-for-local-llms-2026/</link>
     <guid isPermaLink="true">https://aiscoremetrics.com/en/blog/best-gpu-for-local-llms-2026/</guid>
