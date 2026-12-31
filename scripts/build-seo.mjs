@@ -184,7 +184,8 @@ const AFF_NOTE = {
   en: "As an Amazon Associate I earn from qualifying purchases. Links marked “ad” are partner links; the price stays the same for you."
 };
 // Kasten mit Partnerlinks für Blog und Preisverlauf; leer, solange kein Tag eingetragen ist
-const POST_DEVICES = { "best-gpu": ["5060ti", "rx9070xt", "5070ti", "rx7900xtx", "5090"], vram: ["5060ti", "5070ti", "rx7900xtx", "5090"], "5090-vs-m5-ultra": ["5090", "m5u96"], "dgx-spark": ["dgx-spark-128", "m5max"] };
+const POST_DEVICES = { "best-gpu": ["5060ti", "rx9070xt", "5070ti", "rx7900xtx", "5090"], vram: ["5060ti", "5070ti", "rx7900xtx", "5090"], "5090-vs-m5-ultra": ["5090", "m5u96"], "dgx-spark": ["dgx-spark-128", "m5max"],
+  "qwen4-hardware": ["rx7900xtx", "5090", "r9700"], "glimmer-vs-qwen4": ["rx7900xtx", "5090", "r9700"] };
 function buyBox(ids, lang) {
   if (!affiliate.tag || !ids.length) return "";
   const links = ids.map((id) => { const d = devices.find((x) => x.id === id); if (!d) throw new Error(`Partnerlink: Gerät ${id} unbekannt`);
@@ -348,11 +349,11 @@ function subPage(pg, lang) {
 // Gleicher key in DE und EN = Sprachpaar. Kurzlinks im Text: href="calc:", "advisor:", "vs:geraetA,geraetB[,modell]", "blog:<key>".
 const BLOG_UI = {
   de: { title: "Blog", h1: "Blog: Hardware für lokale KI", desc: "Kaufberatung und Vergleiche für lokale LLMs: Grafikkarten, Mac Studio, DGX Spark und wie viel VRAM du wirklich brauchst – mit Zahlen aus dem AI-Score-Metrics-Rechner.",
-    intro: "Kaufberatung und Hardware-Vergleiche für lokale KI. Alle Zahlen stammen aus dem Rechner auf dieser Seite und lassen sich dort mit eigenem Modell, Kontext und Preis nachrechnen.",
+    intro: "Kaufberatung und Hardware-Vergleiche für lokale KI. Die Zahlen stammen aus dem Rechner auf dieser Seite oder aus den im Artikel genannten Quellen.",
     all: "← Alle Artikel", more: "Weiterlesen →", read: (n) => `${n} Min. Lesezeit`, cta: "Selbst nachrechnen", ctaText: "Die Zahlen in diesem Artikel sind Schätzungen des Rechners für Q4_K_M. Mit deinem Modell, Kontext und Budget sieht das Ergebnis vielleicht anders aus.",
     ctaAdv: "🧭 Kaufberater starten", ctaCalc: "Zum Rechner", others: "Weitere Artikel", locale: "de-AT" },
   en: { title: "Blog", h1: "Blog: hardware for local AI", desc: "Buying guides and comparisons for local LLMs: graphics cards, Mac Studio, DGX Spark and how much VRAM you really need – with numbers from the AI Score Metrics calculator.",
-    intro: "Buying guides and hardware comparisons for local AI. Every number comes from the calculator on this site, and you can rerun it there with your own model, context and price.",
+    intro: "Buying guides and hardware comparisons for local AI. The numbers come from the calculator on this site or from the sources named in the article.",
     all: "← All articles", more: "Read more →", read: (n) => `${n} min read`, cta: "Run the numbers yourself", ctaText: "The numbers in this article are calculator estimates for Q4_K_M. With your model, context and budget the result may differ.",
     ctaAdv: "🧭 Start the buying advisor", ctaCalc: "Open the calculator", others: "More articles", locale: "en-GB" }
 };
@@ -404,7 +405,7 @@ function blogPost(p) {
   if (!POST_DEVICES[p.key]) console.warn(`Hinweis: Blogartikel ${p.key} hat keine Geräte für Partnerlinks (POST_DEVICES)`);
   const tail = `${buyBox(POST_DEVICES[p.key] || [], lang)}
     <section class="panel" id="rechner"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🧮</span><span>${esc(b.cta)}</span></h2>
-      <p>${esc(b.ctaText)}</p>
+      <p>${esc(p.cta || b.ctaText)}</p>
       <div class="cta"><a class="pri" href="${advHref(lang)}">${esc(b.ctaAdv)}</a><a href="${lang === "de" ? "/" : "/en/"}">${esc(b.ctaCalc)}</a></div>
     </section>
     <section class="panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">📚</span><span>${esc(b.others)}</span></h2>

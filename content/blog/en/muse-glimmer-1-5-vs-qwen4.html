@@ -1,0 +1,83 @@
+<!-- { "key": "glimmer-vs-qwen4", "order": 2, "slug": "muse-glimmer-1-5-vs-qwen4-35b-a3b", "icon": "⚔️", "date": "2026-12-31",
+  "title": "Muse Glimmer 1.5 vs Qwen4-35B-A3B: Which Model for 24 GB?",
+  "desc": "Meta's Muse Glimmer 1.5 and Qwen4-35B-A3B compared: memory needs, tokens/s, benchmarks and why the faster model does not always finish first.",
+  "cta": "Neither model is in the calculator yet. As a stand-in, pick Qwen3.8 27B for Glimmer 1.5 and the older Qwen3.6 35B-A3B for Qwen4. Memory needs and speed are similar.",
+  "icons": ["📋", "🎯", "💾", "⏱️", "✅", "🔎"] } -->
+    <section class="panel">
+      <p class="lead">December 2026 brought two strong open models for a single graphics card: <strong>Muse Glimmer 1.5</strong> from Meta and <strong>Qwen4-35B-A3B</strong> from Alibaba. In short: Glimmer gets better test results, Qwen4 writes much faster.</p>
+    </section>
+
+    <section>
+      <h2>At a glance</h2>
+      <div class="tablebox"><table>
+        <thead><tr><th></th><th>Muse Glimmer 1.5</th><th>Qwen4-35B-A3B</th></tr></thead>
+        <tbody>
+          <tr><td>Released</td><td>18 December 2026</td><td>Early December 2026</td></tr>
+          <tr><td>Design</td><td>dense, about 30B parameters</td><td>MoE, 35B with 3B active</td></tr>
+          <tr><td>4-bit file</td><td>≈ 17 GB</td><td>32–35 GB, 11.5 GB of it can stay off the GPU</td></tr>
+          <tr><td>Context</td><td>up to 1M tokens</td><td>up to 1M tokens</td></tr>
+          <tr><td>Input</td><td>text, image, video</td><td>text, image, video</td></tr>
+          <tr><td>Licence</td><td>Apache 2.0 plus a usage policy</td><td>Apache 2.0</td></tr>
+        </tbody>
+      </table></div>
+      <p>“Dense” means the whole model is read for every token. With <a href="glossary:moe">MoE</a> it is only a small part. Almost all speed differences follow from that.</p>
+    </section>
+
+    <section>
+      <h2>Which one gets better results?</h2>
+      <p>On the Artificial Analysis Intelligence Index v5.1, Glimmer 1.5 scores <strong>31</strong> and Qwen4 <strong>24</strong>. Meta's own table shows the same picture:</p>
+      <div class="tablebox"><table>
+        <thead><tr><th>Test (reported by Meta)</th><th class="num">Glimmer 1.5</th><th class="num">Qwen4</th><th class="num">Qwen3.8 27B</th></tr></thead>
+        <tbody>
+          <tr><td>DeepSWE v1.1 (coding)</td><td class="num">74.1</td><td class="num">63.0</td><td class="num">49.1</td></tr>
+          <tr><td>Terminal-Bench 4.1 (command line)</td><td class="num">34.9</td><td class="num">21.2</td><td class="num">5.6</td></tr>
+          <tr><td>AutomationBench (workflows)</td><td class="num">65.0</td><td class="num">57.9</td><td class="num">48.2</td></tr>
+          <tr><td>MMMU Pro (understanding images)</td><td class="num">80</td><td class="num">76</td><td class="num">76</td></tr>
+        </tbody>
+      </table></div>
+      <p>Qwen4 clearly wins on one point: it makes up answers less often. On the AA-Omniscience knowledge test its hallucination rate is about 20%, against 34% for Glimmer. Check facts from either model.</p>
+      <p>The tests ran at the highest reasoning level. Your 4-bit version may be somewhat weaker.</p>
+    </section>
+
+    <section>
+      <h2>What fits on your card?</h2>
+      <ul>
+        <li><strong>24 GB:</strong> both run at 4-bit. With 32k context, Glimmer needs about 19 GB and Qwen4 about 22 GB, so Glimmer leaves more room for a drafter or long context.</li>
+        <li><strong>16 GB:</strong> Qwen4 is the better choice. It stays usable even when part of it sits in system RAM. Glimmer only fits entirely on the card at about 3-bit and otherwise becomes very slow.</li>
+        <li><strong>32 GB:</strong> Glimmer also runs at 5 or 6-bit, Qwen4 with plenty of headroom.</li>
+      </ul>
+      <p>Why the large Qwen4 file fits on 24 GB is explained in <a href="blog:qwen4-hardware">Running Qwen4-35B-A3B locally</a>.</p>
+    </section>
+
+    <section>
+      <h2>Writing faster does not mean finishing faster</h2>
+      <p>Qwen4 writes several times as many tokens per second. It also thinks at much greater length: according to Meta's table it uses <strong>205,000 tokens per test task</strong> on average, Glimmer only <strong>66,000</strong>. On home hardware that works out to:</p>
+      <div class="tablebox"><table>
+        <thead><tr><th>Device</th><th class="num">Glimmer 1.5</th><th class="num">Qwen4</th><th class="num">Time Glimmer</th><th class="num">Time Qwen4</th></tr></thead>
+        <tbody>
+          <tr><td>RTX 4090, no drafter</td><td class="num">≈ 36 tok/s*</td><td class="num">≈ 158 tok/s</td><td class="num">≈ 31 min</td><td class="num"><strong>≈ 22 min</strong></td></tr>
+          <tr><td>DGX Spark, with drafter</td><td class="num">≈ 43 tok/s</td><td class="num">≈ 107 tok/s</td><td class="num"><strong>≈ 25 min</strong></td><td class="num">≈ 32 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>* Estimated with our calculator's formula; the other speeds are published measurements. Times are derived from them: tokens divided by speed, without reading the prompt.</p>
+      <p>The <strong>drafter</strong> is a small extra model that predicts several tokens, which the large model then only checks. Glimmer gains a lot from it: on the DGX Spark, speed rose from about 12 to 43 tok/s. Meta ships its drafter, DFlash-2, with the model; it takes just under 2 GB. There are open llama.cpp bug reports about tool calls with DFlash-2, so test it before you rely on it.</p>
+      <p>For simple questions that need little thinking, Qwen4 remains clearly quicker.</p>
+    </section>
+
+    <section>
+      <h2>Which one should you pick?</h2>
+      <div class="verdict-box"><p><strong>Muse Glimmer 1.5</strong> for coding and multi-step tasks if you have 24 GB and care about quality. <strong>Qwen4-35B-A3B</strong> for chat, summaries and many short requests, and if you only have 16 GB.</p></div>
+      <p>Both are free. Download them and give them three tasks from your own day, which tells you more than any benchmark. If you still need the hardware, see the <a href="blog:best-gpu">GPU buying guide</a>.</p>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener">Meta's model card</a> (design, test results, tokens per task) and <a href="https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF" rel="noopener">file sizes</a></li>
+        <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen model card</a></li>
+        <li><a href="https://oneaiapikey.com/resources/blog/muse-glimmer-1-5-vs-qwen4-35b-a3b" rel="noopener">One AI API Key</a> (Artificial Analysis values, DGX Spark measured by Sebastian Raschka)</li>
+        <li><a href="https://leanopstech.com/blog/run-qwen4-35b-a3b-locally/" rel="noopener">LeanOps</a> (Qwen4 on the RTX 4090)</li>
+        <li><a href="https://www.glukhov.org/ai-models/comparisons/muse-glimmer-1-5-vs-qwen4" rel="noopener">Rost Glukhov</a> (RTX 5090 test, DFlash-2 bug reports)</li>
+      </ul>
+      <p>As of 31 December 2026. We did not run our own measurements.</p>
+    </section>

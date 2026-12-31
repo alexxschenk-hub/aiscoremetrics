@@ -1,0 +1,81 @@
+<!-- { "key": "qwen4-hardware", "order": 1, "slug": "qwen4-35b-a3b-hardware", "icon": "🧠", "date": "2026-12-31",
+  "title": "Running Qwen4-35B-A3B Locally: What Hardware Do You Need?",
+  "desc": "The 4-bit file of Qwen4-35B-A3B is 35 GB, yet it runs on a 24 GB card. Memory needs, tokens/s and the Ollama default that slows the model down.",
+  "cta": "Qwen4-35B-A3B is not in the calculator yet. The closest match there is Qwen3.6 35B-A3B: same design, similar memory needs.",
+  "icons": ["🗂️", "💾", "🚀", "🐌", "🛒", "🔎"] } -->
+    <section class="panel">
+      <p class="lead">Qwen4-35B-A3B has been freely available since early December 2026 (Apache 2.0) and is the first open model of the Qwen4 series. The usual 4-bit file is about 35 GB. Even so, <strong>one graphics card with 24 GB</strong> is enough, because a third of the file never has to be in graphics memory.</p>
+    </section>
+
+    <section>
+      <h2>Why 35 GB fits on 24 GB</h2>
+      <p>The model has two parts:</p>
+      <ul>
+        <li><strong>The language model itself:</strong> 35 billion parameters, of which only about 3 billion work on each token (<a href="glossary:moe">MoE</a>). This part belongs in graphics memory.</li>
+        <li><strong>A lookup table for word sequences (“Engram”):</strong> another 20 billion parameters, 11.5 GB in the 4-bit files. Only a few entries are read per token, so it can stay on the SSD or in system RAM.</li>
+      </ul>
+      <p>With the UD-IQ4_XS build, that leaves only <strong>20.5 GB</strong> of 32 GB for the card. For this model, file size says little about VRAM needs.</p>
+    </section>
+
+    <section>
+      <h2>How much memory do you need?</h2>
+      <p>Unsloth's guide values for graphics memory and RAM combined, with the table on the SSD:</p>
+      <div class="tablebox"><table>
+        <thead><tr><th>Memory</th><th>Build</th><th class="num">Needs</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>12 GB</td><td>1-bit</td><td class="num">10–11 GB</td><td>For a first look only</td></tr>
+          <tr><td>16 GB</td><td>2-bit</td><td class="num">12–16 GB</td><td>Works, with lower quality</td></tr>
+          <tr><td>24 GB</td><td>4-bit (UD-IQ4_XS)</td><td class="num">21–25 GB</td><td><strong>The sensible starting point</strong></td></tr>
+          <tr><td>32 GB</td><td>4-bit (UD-Q4_K_XL)</td><td class="num">21–25 GB</td><td>Room for long context</td></tr>
+          <tr><td>48 GB and up</td><td>6 to 8-bit</td><td class="num">29–41 GB</td><td>Close to the original</td></tr>
+        </tbody>
+      </table></div>
+      <p>With 16 GB there is an alternative to 2-bit: use 4-bit and move some of the experts to system RAM. That costs speed, and you should plan for at least 32 GB of RAM.</p>
+      <p>On Macs, not all memory counts, because macOS holds some back. More on that in <a href="blog:vram">How much VRAM do I need?</a></p>
+    </section>
+
+    <section>
+      <h2>How fast it is</h2>
+      <p>Because few parameters are read per token, the model is very fast for its size. All values are published measurements by others, at 4-bit and without speculative decoding (MTP):</p>
+      <div class="tablebox"><table>
+        <thead><tr><th>Device</th><th class="num">Memory</th><th class="num">Speed</th></tr></thead>
+        <tbody>
+          <tr><td>RTX 5090</td><td class="num">32 GB</td><td class="num">≈ 170 tok/s</td></tr>
+          <tr><td>RTX 4090</td><td class="num">24 GB</td><td class="num">≈ 158 tok/s</td></tr>
+          <tr><td>Mac with M5 Max</td><td class="num">unified</td><td class="num">≈ 91 tok/s</td></tr>
+          <tr><td>DGX Spark</td><td class="num">128 GB</td><td class="num">≈ 54 tok/s</td></tr>
+          <tr><td>16 GB card with offloading</td><td class="num">16 GB</td><td class="num">≈ 30–63 tok/s</td></tr>
+        </tbody>
+      </table></div>
+      <p>The tests use different settings and are only roughly comparable. Long context lowers the speed, MTP raises it.</p>
+    </section>
+
+    <section>
+      <h2>Only 13 to 21 tok/s in Ollama?</h2>
+      <p>Then your card is probably not the problem. With its default settings, Ollama needs slightly more than 24 GB and moves part of the model to the CPU. That slows an RTX 4090 down to 13 to 21 tok/s.</p>
+      <ol>
+        <li>Run <code>ollama ps</code> and check whether it says “100% GPU”.</li>
+        <li>If not, create a file called <code>Modelfile</code> with this content:</li>
+      </ol>
+      <div class="formula">FROM qwen4:35b-a3b
+PARAMETER draft_num_predict 0</div>
+      <p>Then <code>ollama create qwen4-fast -f Modelfile</code> turns it into your own model. Context stays at 32k, and the tests reached about 146 to 165 tok/s afterwards.</p>
+    </section>
+
+    <section>
+      <h2>Which hardware is worth it?</h2>
+      <div class="verdict-box"><p><strong>You have 24 GB:</strong> just try it, you don't need a better card. <strong>You have 16 GB:</strong> test offloading before you upgrade. <strong>You are buying new:</strong> 24 GB is the minimum for 4-bit, 32 GB leaves headroom for long context.</p></div>
+      <p>Whether Qwen4 is the right model for you is covered in <a href="blog:glimmer-vs-qwen4">Muse Glimmer 1.5 vs Qwen4-35B-A3B</a>. For suitable cards, see the <a href="blog:best-gpu">GPU buying guide</a>.</p>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen model card</a> (design, licence)</li>
+        <li><a href="https://unsloth.ai/docs/models/qwen4" rel="noopener">Unsloth</a> (memory needs, RTX 5090, M5 Max) and <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noopener">file sizes</a></li>
+        <li><a href="https://localaimoa.com/en/guides/qwen4-35b-a3b-vram-guide" rel="noopener">LocalAIMoa</a> (how the files are split)</li>
+        <li><a href="https://computingforgeeks.com/run-qwen4-35b-a3b-locally/" rel="noopener">ComputingForGeeks</a> (RTX 4090 measurements, Ollama) and <a href="https://leanopstech.com/blog/run-qwen4-35b-a3b-locally/" rel="noopener">LeanOps</a> (overview, 16 GB cards)</li>
+        <li><a href="https://oneaiapikey.com/resources/blog/muse-glimmer-1-5-vs-qwen4-35b-a3b" rel="noopener">One AI API Key</a> (DGX Spark, measured by Sebastian Raschka)</li>
+      </ul>
+      <p>As of 31 December 2026. We did not run our own measurements.</p>
+    </section>
