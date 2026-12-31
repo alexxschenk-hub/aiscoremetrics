@@ -229,7 +229,7 @@ function shell(lang, current, hrefs, app = false) {
 </div></dialog>`;
 }
 // Neueste Artikel auf der Startseite
-const homePosts = (lang) => `  <section class="panel only-home"><h2 class="sec-h"><span>${lang === "de" ? "Neu im Blog" : "Latest from the blog"}</span></h2><div class="posts">${posts[lang].slice(0, 3).map((p) => `<a href="${postPath(p)}">${esc(p.title)}<small>${fmtDate(p.date, lang)}</small></a>`).join("")}</div></section>\n`;
+const homePosts = (lang) => `  <section class="panel only-home"><h2 class="sec-h"><span>${lang === "de" ? "Neu im Blog" : "Latest from the blog"}</span></h2><div class="posts">${posts[lang].slice(0, 3).map((p) => `<a href="${postPath(p)}">${esc(p.title)}<small>${fmtDate(p.date, lang)}</small></a>`).join("")}</div></section>`;
 
 function footNav(lang, current) {
   const u = UI[lang], link = (href, text, cur) => `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
@@ -575,7 +575,7 @@ function page(lang) {
   out = out.replace(/<html lang="[a-z]+">/, `<html lang="${lang}">`);
   out = replaceBetween(out, "meta", metaBlock(lang));
   out = replaceBetween(out, "footnav", footNav(lang, null));
-  out = replaceBetween(out, "shell", shell(lang, null, { de: "/", en: "/en/" }, true) + "\n");
+  out = replaceBetween(out, "shell", shell(lang, null, { de: "/", en: "/en/" }, true));
   out = replaceBetween(out, "homeposts", homePosts(lang));
   out = fillStatic(out, lang);
   return { out };
