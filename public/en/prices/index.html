@@ -31,7 +31,7 @@
   "description": "Price history of graphics cards for local AI (RTX 4090, 5080, 5070 Ti, RX 9070 XT and more): prices tracked daily in Germany as a line chart.",
   "inLanguage": "en",
   "url": "https://aiscoremetrics.com/en/prices/",
-  "temporalCoverage": "2026-10-10/2026-10-31",
+  "temporalCoverage": "2026-10-10/2026-12-29",
   "spatialCoverage": "DE",
   "creator": {
     "@type": "Organization",
@@ -47,11 +47,8 @@
 </script>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Schriften blockieren den ersten Paint nicht (media=print → all nach dem Laden), display=swap zeigt sofort die Ersatzschrift -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* Layout: spec-sheet tool. Control strip on top, summary line, ranked table, model matrix, method notes. */
 :root {
@@ -434,6 +431,9 @@ body:not(.adv-mode) #advisor { display: none; }
 .adv-card .sc span { font-size: 12.5px; color: var(--muted); }
 .adv-card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .adv-card .acts .adv-btn { padding: 7px 14px; font-size: 13px; }
+a.adv-btn { text-decoration: none; color: var(--accent); }
+.adv-btn.buy { text-transform: none; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 14px 14px; }
 .adv-card .why { margin: 0; font-size: 13px; color: var(--muted); }
 .adv-blog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .adv-blog a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
@@ -565,29 +565,30 @@ tbody tr:hover { background: var(--accent-soft); }
     </section>
     <section class="panel" id="table-panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">📋</span><span>Current prices</span></h2>
       <div class="tablebox"><table class="px-table"><thead><tr><th>Graphics card</th><th class="num">Current</th><th class="num">Change 7 days</th><th class="num">Low</th><th class="num">High</th></tr></thead><tbody id="px-tbody">
-          <tr><td>Radeon AI PRO R9700 · 32 GB</td><td class="num">€1,807</td><td class="num down">-28 %</td><td class="num">€1,386</td><td class="num">€2,509</td></tr>
-          <tr><td>Radeon PRO W7800 32 GB</td><td class="num">€2,178</td><td class="num ">0 %</td><td class="num">€1,880</td><td class="num">€2,178</td></tr>
-          <tr><td>Radeon PRO W7800 48 GB</td><td class="num">€2,931</td><td class="num down">-25 %</td><td class="num">€2,931</td><td class="num">€3,953</td></tr>
+          <tr><td>Radeon AI PRO R9700 · 32 GB</td><td class="num">€2,404</td><td class="num up">+3 %</td><td class="num">€1,386</td><td class="num">€2,509</td></tr>
+          <tr><td>Radeon PRO W7800 32 GB</td><td class="num">€2,427</td><td class="num ">0 %</td><td class="num">€1,880</td><td class="num">€2,656</td></tr>
+          <tr><td>Radeon PRO W7800 48 GB</td><td class="num">€2,931</td><td class="num ">0 %</td><td class="num">€2,931</td><td class="num">€3,953</td></tr>
           <tr><td>Radeon PRO W7900 · 48 GB</td><td class="num">€4,035</td><td class="num ">0 %</td><td class="num">€4,035</td><td class="num">€4,035</td></tr>
-          <tr><td>RTX 4000 Ada · 20 GB</td><td class="num">€3,280</td><td class="num up">+7 %</td><td class="num">€1,848</td><td class="num">€3,280</td></tr>
-          <tr><td>RTX 4090 · 24 GB</td><td class="num">€4,990</td><td class="num ">0 %</td><td class="num">€3,790</td><td class="num">€7,713</td></tr>
-          <tr><td>RTX 5000 Ada · 32 GB</td><td class="num">€3,844</td><td class="num down">-6 %</td><td class="num">€3,844</td><td class="num">€4,099</td></tr>
-          <tr><td>RTX 5060 Ti 16 GB</td><td class="num">€573</td><td class="num down">-9 %</td><td class="num">€573</td><td class="num">€729</td></tr>
-          <tr><td>RTX 5070 · 12 GB</td><td class="num">€709</td><td class="num up">+2 %</td><td class="num">€697</td><td class="num">€825</td></tr>
-          <tr><td>RTX 5070 Ti · 16 GB</td><td class="num">€1,081</td><td class="num ">0 %</td><td class="num">€1,047</td><td class="num">€1,246</td></tr>
-          <tr><td>RTX 5080 · 16 GB</td><td class="num">€1,584</td><td class="num up">+3 %</td><td class="num">€1,282</td><td class="num">€1,584</td></tr>
-          <tr><td>RTX 6000 Ada · 48 GB</td><td class="num">€9,971</td><td class="num down">-2 %</td><td class="num">€7,983</td><td class="num">€10,204</td></tr>
-          <tr><td>RTX PRO 2000 Blackwell · 16 GB</td><td class="num">€1,395</td><td class="num down">-6 %</td><td class="num">€1,370</td><td class="num">€1,482</td></tr>
-          <tr><td>RTX PRO 4000 Blackwell · 24 GB</td><td class="num">€2,630</td><td class="num down">-15 %</td><td class="num">€2,479</td><td class="num">€3,109</td></tr>
-          <tr><td>RTX PRO 5000 Blackwell 48 GB</td><td class="num">€7,126</td><td class="num down">-15 %</td><td class="num">€7,126</td><td class="num">€8,357</td></tr>
+          <tr><td>RTX 4000 Ada · 20 GB</td><td class="num">€1,779</td><td class="num down">-6 %</td><td class="num">€1,779</td><td class="num">€3,414</td></tr>
+          <tr><td>RTX 4090 · 24 GB</td><td class="num">€7,642</td><td class="num up">+60 %</td><td class="num">€3,790</td><td class="num">€7,713</td></tr>
+          <tr><td>RTX 5000 Ada · 32 GB</td><td class="num">€4,659</td><td class="num up">+3 %</td><td class="num">€3,613</td><td class="num">€4,721</td></tr>
+          <tr><td>RTX 5060 Ti 16 GB</td><td class="num">€877</td><td class="num up">+26 %</td><td class="num">€532</td><td class="num">€877</td></tr>
+          <tr><td>RTX 5070 · 12 GB</td><td class="num">€935</td><td class="num up">+4 %</td><td class="num">€692</td><td class="num">€935</td></tr>
+          <tr><td>RTX 5070 Ti · 16 GB</td><td class="num">€1,556</td><td class="num up">+1 %</td><td class="num">€1,047</td><td class="num">€1,564</td></tr>
+          <tr><td>RTX 5080 · 16 GB</td><td class="num">€2,019</td><td class="num up">+16 %</td><td class="num">€1,215</td><td class="num">€2,040</td></tr>
+          <tr><td>RTX 6000 Ada · 48 GB</td><td class="num">€7,999</td><td class="num down">-20 %</td><td class="num">€7,983</td><td class="num">€10,449</td></tr>
+          <tr><td>RTX PRO 2000 Blackwell · 16 GB</td><td class="num">€1,289</td><td class="num ">0 %</td><td class="num">€1,044</td><td class="num">€1,561</td></tr>
+          <tr><td>RTX PRO 4000 Blackwell · 24 GB</td><td class="num">€2,940</td><td class="num ">0 %</td><td class="num">€2,479</td><td class="num">€3,109</td></tr>
+          <tr><td>RTX PRO 5000 Blackwell 48 GB</td><td class="num">€8,604</td><td class="num ">0 %</td><td class="num">€7,126</td><td class="num">€8,608</td></tr>
           <tr><td>RTX PRO 5000 Blackwell 72 GB</td><td class="num">€10,000</td><td class="num ">0 %</td><td class="num">€10,000</td><td class="num">€10,000</td></tr>
-          <tr><td>RTX PRO 6000 Blackwell · 96 GB</td><td class="num">€16,505</td><td class="num down">-8 %</td><td class="num">€16,505</td><td class="num">€22,900</td></tr>
-          <tr><td>RX 7900 XTX · 24 GB</td><td class="num">€1,513</td><td class="num ">0 %</td><td class="num">€1,049</td><td class="num">€1,800</td></tr>
-          <tr><td>RX 9060 XT 16 GB</td><td class="num">€516</td><td class="num up">+8 %</td><td class="num">€430</td><td class="num">€592</td></tr>
-          <tr><td>RX 9070 · 16 GB</td><td class="num">€618</td><td class="num ">0 %</td><td class="num">€590</td><td class="num">€736</td></tr>
-          <tr><td>RX 9070 XT · 16 GB</td><td class="num">€693</td><td class="num down">-6 %</td><td class="num">€675</td><td class="num">€745</td></tr>
+          <tr><td>RTX PRO 6000 Blackwell · 96 GB</td><td class="num">€16,496</td><td class="num up">+1 %</td><td class="num">€15,599</td><td class="num">€22,900</td></tr>
+          <tr><td>RX 7900 XTX · 24 GB</td><td class="num">€4,593</td><td class="num ">0 %</td><td class="num">€1,049</td><td class="num">€4,593</td></tr>
+          <tr><td>RX 9060 XT 16 GB</td><td class="num">€719</td><td class="num down">-11 %</td><td class="num">€430</td><td class="num">€809</td></tr>
+          <tr><td>RX 9070 · 16 GB</td><td class="num">€960</td><td class="num up">+22 %</td><td class="num">€590</td><td class="num">€1,046</td></tr>
+          <tr><td>RX 9070 XT · 16 GB</td><td class="num">€1,049</td><td class="num up">+14 %</td><td class="num">€675</td><td class="num">€1,049</td></tr>
       </tbody></table></div>
     </section>
+    
     <section class="panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🔎</span><span>Data source</span></h2>
       <p>A GitHub Action fetches prices from gpuprix.com (retailer data for Germany) every morning. Macs and used cards have fixed list or estimated prices and therefore don't appear in the history. Details are in the <a href="/en/methodology/#data-as-of">methodology</a>.</p>
     </section>
@@ -646,9 +647,9 @@ tbody tr:hover { background: var(--accent-soft); }
   </main>
   <footer class="site-footer">
     <nav class="foot-nav" aria-label="Info pages">
-      <a href="/en/">Calculator</a><a href="/en/methodology/">Methodology</a><a href="/en/faq/">FAQ</a><a href="/en/about/">About</a><a href="/en/glossary/">Glossary</a><a href="/en/blog/">Blog</a><a href="/en/prices/" aria-current="page">Prices</a><a href="/en/methodology/#data-as-of">Data sources</a>
+      <a href="/en/">Calculator</a><a href="/en/methodology/">Methodology</a><a href="/en/faq/">FAQ</a><a href="/en/about/">About</a><a href="/en/glossary/">Glossary</a><a href="/en/blog/">Blog</a><a href="/en/prices/" aria-current="page">Prices</a><a href="/en/methodology/#data-as-of">Data sources</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a>
     </nav>
-    <p class="foot-upd">Prices updated: <time data-updated>31 October 2026</time></p>
+    <p class="foot-upd">Prices updated: <time data-updated>–</time></p>
   </footer>
 </div>
 <script>

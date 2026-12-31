@@ -111,11 +111,8 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Schriften blockieren den ersten Paint nicht (media=print → all nach dem Laden), display=swap zeigt sofort die Ersatzschrift -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* Layout: spec-sheet tool. Control strip on top, summary line, ranked table, model matrix, method notes. */
 :root {
@@ -498,6 +495,9 @@ body:not(.adv-mode) #advisor { display: none; }
 .adv-card .sc span { font-size: 12.5px; color: var(--muted); }
 .adv-card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .adv-card .acts .adv-btn { padding: 7px 14px; font-size: 13px; }
+a.adv-btn { text-decoration: none; color: var(--accent); }
+.adv-btn.buy { text-transform: none; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 14px 14px; }
 .adv-card .why { margin: 0; font-size: 13px; color: var(--muted); }
 .adv-blog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .adv-blog a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
@@ -668,9 +668,9 @@ tbody tr:hover { background: var(--accent-soft); }
   </main>
   <footer class="site-footer">
     <nav class="foot-nav" aria-label="Info pages">
-      <a href="/en/">Calculator</a><a href="/en/methodology/">Methodology</a><a href="/en/faq/">FAQ</a><a href="/en/about/">About</a><a href="/en/glossary/" aria-current="page">Glossary</a><a href="/en/blog/">Blog</a><a href="/en/prices/">Prices</a><a href="/en/methodology/#data-as-of">Data sources</a>
+      <a href="/en/">Calculator</a><a href="/en/methodology/">Methodology</a><a href="/en/faq/">FAQ</a><a href="/en/about/">About</a><a href="/en/glossary/" aria-current="page">Glossary</a><a href="/en/blog/">Blog</a><a href="/en/prices/">Prices</a><a href="/en/methodology/#data-as-of">Data sources</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a>
     </nav>
-    <p class="foot-upd">Prices updated: <time data-updated>31 October 2026</time></p>
+    <p class="foot-upd">Prices updated: <time data-updated>–</time></p>
   </footer>
 </div>
 <script>

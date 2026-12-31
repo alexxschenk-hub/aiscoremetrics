@@ -24,11 +24,8 @@
 <meta property="og:image" content="https://aiscoremetrics.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Schriften blockieren den ersten Paint nicht (media=print → all nach dem Laden), display=swap zeigt sofort die Ersatzschrift -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* Layout: spec-sheet tool. Control strip on top, summary line, ranked table, model matrix, method notes. */
 :root {
@@ -411,6 +408,9 @@ body:not(.adv-mode) #advisor { display: none; }
 .adv-card .sc span { font-size: 12.5px; color: var(--muted); }
 .adv-card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .adv-card .acts .adv-btn { padding: 7px 14px; font-size: 13px; }
+a.adv-btn { text-decoration: none; color: var(--accent); }
+.adv-btn.buy { text-transform: none; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 14px 14px; }
 .adv-card .why { margin: 0; font-size: 13px; color: var(--muted); }
 .adv-blog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .adv-blog a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
@@ -580,22 +580,22 @@ Score     = Leistung / Systempreis   (bestes Gerät = 100)</div>
     </section>
     <section class="panel" id="datenstand"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">📅</span><span>Datenstand</span></h2>
       <ul>
-        <li>GPU-Preise: niedrigster Neupreis Deutschland laut gpuprix.com (Händlerdaten von Alternate), täglich automatisch aktualisiert, zuletzt <span data-updated>–</span>. Gezeigt wird die günstigste lieferbare Karte. Ist keine lieferbar, der letzte Tiefstpreis. Einzelne Preise können manuell gesetzt werden, aktuell die RTX 5090 nach Geizhals.</li>
+        <li>GPU-Preise: niedrigster Neupreis Deutschland laut gpuprix.com (Händlerdaten von Alternate), automatisch abgefragt, letzter erfasster Stand: <span data-updated>–</span>. Seit 30. Dezember 2026 liefert die Quelle keine neuen Preise. Gezeigt wird die günstigste lieferbare Karte. Ist keine lieferbar, der letzte Tiefstpreis. Einzelne Preise können manuell gesetzt werden, aktuell die RTX 5090 nach Geizhals.</li>
         <li>Aktuelle Macs (Mac Studio M5 Max/Ultra, Mac mini M6/M5 Pro, MacBook Pro M5 Pro/Max): Apple-Listenpreise Deutschland/Österreich in Euro und USA in Dollar vom 12.10.2026, jeweils günstigste Konfiguration mit diesem Chip und Speicher, z. B. Mac Studio M5 Ultra 64-GPU · 96 GB: 6.599 € bzw. 5.499 $, mit 80-GPU: 8.029 € bzw. 6.799 $. Mac Studio M5 Ultra 512 GB: geschätzt (erst ab Ende Oktober bestellbar). Ältere Macs: Gebrauchtpreise geschätzt.</li>
         <li>Währung: Euro-Preise gelten für Deutschland/Österreich inkl. MwSt. Im Dollar-Modus gelten US-Listenpreise ohne Sales Tax, wo bekannt (Apple, NVIDIA DGX Spark, Microsoft Surface); alle anderen Preise werden aus Euro umgerechnet: ohne 19 % MwSt., EZB-Kurs 1 € = 1,1181 $ (12.10.2026).</li>
         <li>Ryzen AI Max+ 395 mit 128 GB: Mini-PCs von Framework, GMKtec oder Minisforum, Preis geschätzt.</li>
         <li>DGX Spark: 128 GB geschätzt 6.300 € (NVIDIA-Listenpreis seit 2.10.2026: 6.950 $), 64 GB geschätzt 5.000 € (4.999 $, ab 23.10. über OEM-Partner). Surface RTX Spark Dev Box: 5.999 $, bisher nur in den USA bestellbar, 6.000 € geschätzt.</li>
-        <li>Specs: NVIDIA-, AMD-, Intel- und Apple-Datenblätter. Notebook-/Serverkarten ohne bestätigten Europreis haben offene Preisfelder. Tempo neuer Karten ist eine Roofline-Schätzung mit angenommenen Effizienzfaktoren; Intel ist nicht benchmark-kalibriert. Pascal nutzt FP32 als Rechenbasis. SXM benötigt eine passende Serverplattform; Notebooktempo hängt von TGP und Kühlung ab. Rechenleistung bei RTX PRO 2000/4000/4500 und den Ada-Workstation-Karten aus AI TOPS abgeleitet, daher Näherungen. RTX PRO 6000 Max-Q: Preis geschätzt. RTX PRO 4500: Amazon-Preis vom 11.10.</li>
-        <li>Die Links führen zum Geizhals-Preisvergleich (ohne Affiliate).</li>
+        <li>Specs: NVIDIA-, AMD-, Intel- und Apple-Datenblätter. Notebook-/Serverkarten ohne bestätigten Europreis haben offene Preisfelder. Tempo neuer Karten ist eine Roofline-Schätzung mit angenommenen Effizienzfaktoren; Intel ist nicht benchmark-kalibriert. Pascal nutzt FP32 als Rechenbasis. SXM benötigt eine passende Serverplattform; Notebooktempo hängt von TGP und Kühlung ab. Rechenleistung bei RTX PRO 2000/4000/4500 und den Ada-Workstation-Karten aus AI TOPS abgeleitet, daher Näherungen. RTX PRO 6000 Max-Q: Preis geschätzt.</li>
+        <li>Die Links „Preise“ führen zum Geizhals-Preisvergleich (ohne Provision). Mit „Anzeige“ markierte Links zu Amazon sind Partnerlinks. Provisionen beeinflussen weder Berechnung noch Reihenfolge.</li>
       </ul>
     </section>
 
   </main>
   <footer class="site-footer">
     <nav class="foot-nav" aria-label="Info-Seiten">
-      <a href="/">Rechner</a><a href="/methodik/" aria-current="page">Methodik</a><a href="/faq/">FAQ</a><a href="/ueber/">Über</a><a href="/glossar/">Glossar</a><a href="/blog/">Blog</a><a href="/preise/">Preise</a><a href="/methodik/#datenstand">Datenstand</a>
+      <a href="/">Rechner</a><a href="/methodik/" aria-current="page">Methodik</a><a href="/faq/">FAQ</a><a href="/ueber/">Über</a><a href="/glossar/">Glossar</a><a href="/blog/">Blog</a><a href="/preise/">Preise</a><a href="/methodik/#datenstand">Datenstand</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a>
     </nav>
-    <p class="foot-upd">Preise aktualisiert: <time data-updated>31. Oktober 2026</time></p>
+    <p class="foot-upd">Preise aktualisiert: <time data-updated>–</time></p>
   </footer>
 </div>
 <script>

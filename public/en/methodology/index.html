@@ -24,11 +24,8 @@
 <meta property="og:image" content="https://aiscoremetrics.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Schriften blockieren den ersten Paint nicht (media=print → all nach dem Laden), display=swap zeigt sofort die Ersatzschrift -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* Layout: spec-sheet tool. Control strip on top, summary line, ranked table, model matrix, method notes. */
 :root {
@@ -411,6 +408,9 @@ body:not(.adv-mode) #advisor { display: none; }
 .adv-card .sc span { font-size: 12.5px; color: var(--muted); }
 .adv-card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .adv-card .acts .adv-btn { padding: 7px 14px; font-size: 13px; }
+a.adv-btn { text-decoration: none; color: var(--accent); }
+.adv-btn.buy { text-transform: none; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0 14px 14px; }
 .adv-card .why { margin: 0; font-size: 13px; color: var(--muted); }
 .adv-blog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .adv-blog a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
@@ -580,22 +580,22 @@ Score     = Perf / system price   (best device = 100)</div>
     </section>
     <section class="panel" id="data-as-of"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">📅</span><span>Data as of</span></h2>
       <ul>
-        <li>GPU prices: lowest new price in Germany per gpuprix.com (retailer data from Alternate), updated automatically every day, last on <span data-updated>–</span>. Shown is the cheapest card in stock, or the last lowest price if none is in stock. Individual prices can be set manually, currently the RTX 5090 per Geizhals.</li>
+        <li>GPU prices: lowest new price in Germany per gpuprix.com (retailer data from Alternate), fetched automatically, last recorded on <span data-updated>–</span>. The source has delivered no new prices since 30 December 2026. Shown is the cheapest card in stock, or the last lowest price if none is in stock. Individual prices can be set manually, currently the RTX 5090 per Geizhals.</li>
         <li>Current Macs (Mac Studio M5 Max/Ultra, Mac mini M6/M5 Pro, MacBook Pro M5 Pro/Max): Apple list prices for Germany/Austria in euros and the US in dollars as of 12 Oct 2026, each the cheapest configuration with that chip and memory, e.g. Mac Studio M5 Ultra 64-GPU · 96 GB: €6,599 or $5,499, with the 80-GPU: €8,029 or $6,799. Mac Studio M5 Ultra 512 GB: estimated (orderable from late October). Older Macs: estimated used prices.</li>
         <li>Currency: euro prices are for Germany/Austria including VAT. In dollar mode, US list prices before sales tax are used where known (Apple, NVIDIA DGX Spark, Microsoft Surface); all other prices are converted from euros: excluding 19% VAT, ECB rate €1 = $1.1181 (12 Oct 2026).</li>
         <li>Ryzen AI Max+ 395 with 128 GB: mini PCs from Framework, GMKtec or Minisforum, estimated price.</li>
         <li>DGX Spark: 128 GB estimated at €6,300 (NVIDIA list price since 2 Oct 2026: $6,950), 64 GB estimated at €5,000 ($4,999, from 23 Oct via OEM partners). Surface RTX Spark Dev Box: $5,999, US-only preorders so far, €6,000 estimated.</li>
-        <li>Specs: NVIDIA, AMD, Intel and Apple datasheets. Laptop/server cards without a verified euro price have empty price fields. New GPU speeds are roofline estimates with assumed efficiency factors; Intel has no benchmark calibration. Pascal uses an FP32 compute basis. SXM requires a compatible server platform; laptop speed depends on TGP and cooling. Compute for RTX PRO 2000/4000/4500 and the Ada workstation cards is derived from AI TOPS, so approximate. RTX PRO 6000 Max-Q: estimated price. RTX PRO 4500: Amazon price from 11 Oct.</li>
-        <li>Links go to the Geizhals price comparison (no affiliate).</li>
+        <li>Specs: NVIDIA, AMD, Intel and Apple datasheets. Laptop/server cards without a verified euro price have empty price fields. New GPU speeds are roofline estimates with assumed efficiency factors; Intel has no benchmark calibration. Pascal uses an FP32 compute basis. SXM requires a compatible server platform; laptop speed depends on TGP and cooling. Compute for RTX PRO 2000/4000/4500 and the Ada workstation cards is derived from AI TOPS, so approximate. RTX PRO 6000 Max-Q: estimated price.</li>
+        <li>“Prices” links go to the Geizhals price comparison (no commission). Amazon links marked “ad” are partner links. Commissions influence neither calculations nor ranking.</li>
       </ul>
     </section>
 
   </main>
   <footer class="site-footer">
     <nav class="foot-nav" aria-label="Info pages">
-      <a href="/en/">Calculator</a><a href="/en/methodology/" aria-current="page">Methodology</a><a href="/en/faq/">FAQ</a><a href="/en/about/">About</a><a href="/en/glossary/">Glossary</a><a href="/en/blog/">Blog</a><a href="/en/prices/">Prices</a><a href="/en/methodology/#data-as-of">Data sources</a>
+      <a href="/en/">Calculator</a><a href="/en/methodology/" aria-current="page">Methodology</a><a href="/en/faq/">FAQ</a><a href="/en/about/">About</a><a href="/en/glossary/">Glossary</a><a href="/en/blog/">Blog</a><a href="/en/prices/">Prices</a><a href="/en/methodology/#data-as-of">Data sources</a><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a>
     </nav>
-    <p class="foot-upd">Prices updated: <time data-updated>31 October 2026</time></p>
+    <p class="foot-upd">Prices updated: <time data-updated>–</time></p>
   </footer>
 </div>
 <script>

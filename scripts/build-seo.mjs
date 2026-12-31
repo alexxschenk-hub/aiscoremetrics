@@ -19,7 +19,8 @@ const root = new URL("../public/", import.meta.url);
 const htmlUrl = new URL("index.html", root);
 let html = await readFile(htmlUrl, "utf8");
 const { devices } = JSON.parse(await readFile(new URL("data/devices.json", root), "utf8"));
-const pricesJson = JSON.parse(await readFile(new URL("data/prices.json", root), "utf8"));
+const affiliate = JSON.parse(await readFile(new URL("data/affiliate.json", root), "utf8")).amazon;
+if (affiliate.tag && !/^[A-Za-z0-9-]+-\d{2}$/.test(affiliate.tag)) throw new Error(`Amazon-Tag "${affiliate.tag}" sieht falsch aus (erwartet: name-21)`);
 const history = buildHistory();
 // Anzahl der LLMs aus dem MODELS-Array im Skript (für Beschreibungstexte)
 const modelBlock = html.match(/const MODELS = \[([\s\S]*?)\n  \];/);
@@ -153,6 +154,12 @@ const PAGES = [
   { key: "faq", icons: ["❓"],
     de: { slug: "faq", file: "faq", title: "Häufige Fragen", desc: "Welche GPU für lokale LLMs? Wie viel VRAM brauche ich? Was bedeutet Bandbreite? Antworten auf häufige Fragen zu lokaler KI-Hardware." },
     en: { slug: "en/faq", file: "faq", title: "Frequently asked questions", desc: "Which GPU for local LLMs? How much VRAM do I need? What does bandwidth mean? Answers to common questions about local AI hardware." } },
+  { key: "imprint", icons: ["🏢", "📇", "🧭"], legal: true,
+    de: { slug: "impressum", file: "impressum", title: "Impressum", desc: "Impressum und Offenlegung von AI Score Metrics." },
+    en: { slug: "en/legal-notice", file: "legal-notice", title: "Legal notice", desc: "Legal notice and disclosure for AI Score Metrics." } },
+  { key: "privacy", icons: ["👤", "🌐", "💾", "📊", "🔗", "⚖️"], legal: true,
+    de: { slug: "datenschutz", file: "datenschutz", title: "Datenschutz", desc: "Welche Daten AI Score Metrics verarbeitet und welche Rechte du hast." },
+    en: { slug: "en/privacy", file: "privacy", title: "Privacy", desc: "Which data AI Score Metrics processes and what rights you have." } },
   { key: "about", icons: ["ℹ️", "🧮"],
     de: { slug: "ueber", file: "ueber", title: "Über AI Score Metrics", desc: "AI Score Metrics ist ein kostenloser Rechner für lokale LLM-Hardware: Grafikkarten, Macs und Mini-PCs nach Speicher, Tempo und Preis-Leistung." },
     en: { slug: "en/about", file: "about", title: "About AI Score Metrics", desc: "AI Score Metrics is a free calculator for local LLM hardware: graphics cards, Macs and mini PCs by memory, speed and value for money." } },
@@ -166,20 +173,36 @@ const UI = {
 };
 const pricesSlug = (lang) => lang === "de" ? "preise" : "en/prices";
 const glossarySlug = (lang) => lang === "de" ? "glossar" : "en/glossary";
-const updatedText = (lang) => pricesJson.updatedAt ? new Date(pricesJson.updatedAt).toLocaleDateString(UI[lang].locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Vienna" }) : "–";
 const pageUrl = (slug) => `${SITE}/${slug}/`;
 const slugify = (t) => strip(t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const pageOf = (key, lang) => PAGES.find((p) => p.key === key)[lang];
 const blogSlug = (lang) => lang === "de" ? "blog" : "en/blog";
 const advHref = (lang) => lang === "de" ? "/#berater" : "/en/#advisor";
 
+const AFF_NOTE = {
+  de: "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Mit „Anzeige“ markierte Links sind Partnerlinks; für dich ändert sich der Preis nicht.",
+  en: "As an Amazon Associate I earn from qualifying purchases. Links marked “ad” are partner links; the price stays the same for you."
+};
+// Kasten mit Partnerlinks für Blog und Preisverlauf; leer, solange kein Tag eingetragen ist
+const POST_DEVICES = { "best-gpu": ["5060ti", "rx9070xt", "5070ti", "rx7900xtx", "5090"], vram: ["5060ti", "5070ti", "rx7900xtx", "5090"], "5090-vs-m5-ultra": ["5090", "m5u96"], "dgx-spark": ["dgx-spark-128", "m5max"] };
+function buyBox(ids, lang) {
+  if (!affiliate.tag || !ids.length) return "";
+  const links = ids.map((id) => { const d = devices.find((x) => x.id === id); if (!d) throw new Error(`Partnerlink: Gerät ${id} unbekannt`);
+    return `<a href="https://${affiliate.host}/s?k=${encodeURIComponent(d.q)}&amp;tag=${encodeURIComponent(affiliate.tag)}" target="_blank" rel="sponsored noopener">${esc(label(d))} ↗</a>`; }).join("");
+  return `<section class="panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🛒</span><span>${lang === "de" ? "Anzeige: bei Amazon.de suchen" : "Ad: search on Amazon.de"}</span></h2>
+      <div class="cta">${links}</div>
+      <p class="hint">${AFF_NOTE[lang]}</p>
+    </section>`;
+}
+
 function footNav(lang, current) {
   const u = UI[lang], link = (href, text, cur) => `<a href="${href}"${cur ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
   const m = pageOf("methodology", lang);
   return `    <nav class="foot-nav" aria-label="${u.nav}">
-      ${current ? link(lang === "de" ? "/" : "/en/", u.calc, false) : ""}${PAGES.map((p) => link(`/${p[lang].slug}/`, p[lang].title.replace(/^Über AI Score Metrics$/, "Über").replace(/^About AI Score Metrics$/, "About").replace(/^Frequently asked questions$/, "FAQ").replace(/^Häufige Fragen$/, "FAQ"), current === p.key)).join("")}${link(`/${blogSlug(lang)}/`, "Blog", current === "blog")}${link(`/${pricesSlug(lang)}/`, u.prices, current === "prices")}${link(`/${m.slug}/#${u.dataId}`, u.data, false)}
+      ${current ? link(lang === "de" ? "/" : "/en/", u.calc, false) : ""}${PAGES.filter((p) => !p.legal).map((p) => link(`/${p[lang].slug}/`, p[lang].title.replace(/^Über AI Score Metrics$/, "Über").replace(/^About AI Score Metrics$/, "About").replace(/^Frequently asked questions$/, "FAQ").replace(/^Häufige Fragen$/, "FAQ"), current === p.key)).join("")}${link(`/${blogSlug(lang)}/`, "Blog", current === "blog")}${link(`/${pricesSlug(lang)}/`, u.prices, current === "prices")}${link(`/${m.slug}/#${u.dataId}`, u.data, false)}${PAGES.filter((p) => p.legal).map((p) => link(`/${p[lang].slug}/`, p[lang].title, current === p.key)).join("")}
     </nav>
-    <p class="foot-upd">${u.updated} <time data-updated>${updatedText(lang)}</time></p>`;
+    <p class="foot-upd">${u.updated} <time data-updated>–</time></p>${affiliate.tag ? `
+    <p class="foot-upd">${AFF_NOTE[lang]}</p>` : ""}`;
 }
 
 // <section><h2>…</h2> → Karte mit Symbol-Überschrift; liefert Body und Abschnitte für das Inhaltsverzeichnis
@@ -378,7 +401,9 @@ function blogPost(p) {
     datePublished: p.date, dateModified: p.updated || p.date, image: `${SITE}/og-image.png`, url: urls[lang], mainEntityOfPage: urls[lang],
     author: { "@type": "Organization", name: "AI Score Metrics", url: URLS[lang] }, publisher: { "@type": "Organization", name: "AI Score Metrics", url: URLS[lang] } };
   const others = posts[lang].filter((x) => x !== p);
-  const tail = `<section class="panel" id="rechner"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🧮</span><span>${esc(b.cta)}</span></h2>
+  if (!POST_DEVICES[p.key]) console.warn(`Hinweis: Blogartikel ${p.key} hat keine Geräte für Partnerlinks (POST_DEVICES)`);
+  const tail = `${buyBox(POST_DEVICES[p.key] || [], lang)}
+    <section class="panel" id="rechner"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🧮</span><span>${esc(b.cta)}</span></h2>
       <p>${esc(b.ctaText)}</p>
       <div class="cta"><a class="pri" href="${advHref(lang)}">${esc(b.ctaAdv)}</a><a href="${lang === "de" ? "/" : "/en/"}">${esc(b.ctaCalc)}</a></div>
     </section>
@@ -441,6 +466,7 @@ function pricesPage(lang) {
           ${rows}
       </tbody></table></div>
     </section>
+    ${buyBox(["5060ti", "5070ti", "5080", "rx9070xt", "rx7900xtx"], lang)}
     <section class="panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🔎</span><span>${t.src}</span></h2>
       <p>${t.srcText} <a href="/${pageOf("methodology", lang).slug}/#${UI[lang].dataId}">${t.method}</a>.</p>
     </section>

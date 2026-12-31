@@ -197,11 +197,6 @@
         "gpuprix": "rtx-pro-4500-blackwell",
         "metric": "instock"
       },
-      "override": {
-        "price": 4669,
-        "note": "Amazon",
-        "date": "2026-10-11T00:00:00Z"
-      },
       "ws": true
     },
     {

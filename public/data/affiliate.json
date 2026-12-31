@@ -1,0 +1,4 @@
+{
+  "note": "Amazon-PartnerNet-Tag (z. B. name-21). Leer = keine Amazon-Links und keine Werbekennzeichnung auf der ganzen Seite. Nach einer Änderung baut die Action die Seiten neu.",
+  "amazon": { "host": "www.amazon.de", "tag": "" }
+}
