@@ -273,3 +273,4 @@ body[data-app]:not(.v-home) h1 { font-size: clamp(28px, 7vw, 40px); }
 .panel { grid-template-columns: minmax(0, 1fr); }
 .wrap .px-ctl .seg { flex-wrap: wrap; }
 @media (max-width: 760px) { .v-all #summary { display: none; } .v-one #check .acts2 a { grid-column: 1 / -1; } }
+#px-chart { max-width: 100%; }
