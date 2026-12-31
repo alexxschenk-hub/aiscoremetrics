@@ -11,6 +11,7 @@
 // Aufruf: npm run seo   (nach Änderungen an devices.json, am FAQ-Text oder an Blogartikeln)
 // Preise stehen bewusst nicht in der Tabelle: sie ändern sich täglich per GitHub Action
 // und wären im statischen HTML sofort veraltet.
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { readFileSync, readdirSync } from "node:fs";
 import { buildHistory } from "./build-history.mjs";
@@ -39,6 +40,9 @@ function replaceBetween(src, name, body) {
 }
 
 // 1. Geräte-Tabelle
+// Versionsnummer aus dem Inhalt, damit Browser nach Änderungen nie eine alte Datei aus dem Zwischenspeicher nehmen
+const ver = (file) => createHash("sha256").update(readFileSync(new URL(`assets/${file}`, root))).digest("hex").slice(0, 8);
+const bust = (src) => src.replace(/\/assets\/(shell\.css|shell\.js)(\?v=\w+)?"/g, (_, file) => `/assets/${file}?v=${ver(file)}"`);
 const label = (d) => {
   const name = /\bGB\b/.test(d.name) ? d.name : `${d.name} · ${d.mem} GB`;
   const full = d.v === "apple" ? `${KIND[d.kind]} ${name}` : name;
@@ -258,7 +262,7 @@ function layout({ lang, title, desc, urls, hrefs, ogType = "article", head = "",
   const u = UI[lang];
   const headStart = html.slice(0, html.indexOf("<!-- meta:start")).replace(/<html lang="[a-z]+">/, `<html lang="${lang}">`);
   const assets = html.slice(html.indexOf("<!-- meta:end -->") + "<!-- meta:end -->".length, html.indexOf("</head>"));
-  return `${headStart}<title>${esc(title)}</title>
+  return bust(`${headStart}<title>${esc(title)}</title>
 <meta name="description" content="${attr(desc)}">
 ${noindex ? `<meta name="robots" content="noindex">\n` : `<meta name="robots" content="index, follow">
 <link rel="canonical" href="${urls[lang]}">
@@ -349,7 +353,7 @@ ${footNav(lang, current)}
 </script>
 </body>
 </html>
-`;
+`);
 }
 
 const glossaryIds = Object.fromEntries(["de", "en"].map((lang) => [lang,
@@ -579,6 +583,7 @@ function page(lang) {
   out = replaceBetween(out, "footnav", footNav(lang, null));
   out = replaceBetween(out, "shell", shell(lang, null, { de: "/", en: "/en/" }, true));
   out = replaceBetween(out, "homeposts", homePosts(lang));
+  out = bust(out);
   out = fillStatic(out, lang);
   return { out };
 }
