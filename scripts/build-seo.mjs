@@ -86,6 +86,8 @@ const META = {
   }
 };
 const attr = (s) => esc(s);
+const feedPath = (lang) => lang === "de" ? "/feed.xml" : "/en/feed.xml";
+const feedLink = (lang) => `<link rel="alternate" type="application/rss+xml" title="AI Score Metrics Blog" href="${feedPath(lang)}">`;
 function metaBlock(lang) {
   const m = META[lang];
   const app = { "@context": "https://schema.org", "@type": "WebApplication", name: "AI Score Metrics", url: URLS[lang],
@@ -99,6 +101,7 @@ function metaBlock(lang) {
 <link rel="alternate" hreflang="de" href="${URLS.de}">
 <link rel="alternate" hreflang="en" href="${URLS.en}">
 <link rel="alternate" hreflang="x-default" href="${URLS.en}">
+${feedLink(lang)}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${URLS[lang]}">
 <meta property="og:site_name" content="AI Score Metrics">
@@ -230,6 +233,7 @@ ${noindex ? `<meta name="robots" content="noindex">\n` : `<meta name="robots" co
 <link rel="alternate" hreflang="de" href="${urls.de}">
 <link rel="alternate" hreflang="en" href="${urls.en}">
 <link rel="alternate" hreflang="x-default" href="${urls.en}">
+${feedLink(lang)}
 `}<meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${urls[lang]}">
 <meta property="og:site_name" content="AI Score Metrics">
@@ -425,7 +429,7 @@ function blogIndex(lang) {
         <p class="post-meta"><time datetime="${p.date}">${fmtDate(p.date, lang)}</time></p><p>${esc(p.desc)}</p><span class="more">${esc(b.more)}</span></a>`).join("\n");
   return layout({ lang, title: `${b.h1} | AI Score Metrics`, desc: b.desc, urls, hrefs: { de: "/blog/", en: "/en/blog/" }, ogType: "website",
     head: `${ldScript(ld)}\n`, h1: b.h1,
-    top: `<p class="lede">${esc(b.intro)}</p>\n    <div class="page-top"><a class="back-btn" href="${lang === "de" ? "/" : "/en/"}">${esc(UI[lang].back)}</a></div>`,
+    top: `<p class="lede">${esc(b.intro)}</p>\n    <div class="page-top"><a class="back-btn" href="${lang === "de" ? "/" : "/en/"}">${esc(UI[lang].back)}</a><div class="toc"><a href="${feedPath(lang)}">RSS-Feed</a></div></div>`,
     cls: "blog", body: `    <div class="post-list">\n${cards}\n    </div>`, current: "blog" });
 }
 
@@ -578,6 +582,29 @@ await writeFile(new URL("404.html", root), notFoundPage());
 // Blog-Links im Kaufberater (index.html) müssen auf existierende Artikel zeigen
 for (const [, path] of html.matchAll(/"(\/(?:en\/)?blog\/[\w-]+\/)"/g))
   if (![...posts.de, ...posts.en].some((p) => postPath(p) === path)) throw new Error(`index.html verlinkt unbekannten Blogartikel ${path}`);
+
+// RSS-Feeds des Blogs: /feed.xml und /en/feed.xml
+for (const lang of ["de", "en"]) {
+  const date = (p) => new Date(p.date + "T08:00:00Z").toUTCString();
+  await writeFile(new URL(feedPath(lang).slice(1), root), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI Score Metrics – Blog</title>
+  <link>${SITE}/${blogSlug(lang)}/</link>
+  <description>${esc(BLOG_UI[lang].desc)}</description>
+  <language>${lang}</language>
+  <atom:link href="${SITE}${feedPath(lang)}" rel="self" type="application/rss+xml"/>
+${posts[lang].map((p) => `  <item>
+    <title>${esc(p.title)}</title>
+    <link>${SITE}${postPath(p)}</link>
+    <guid isPermaLink="true">${SITE}${postPath(p)}</guid>
+    <pubDate>${date(p)}</pubDate>
+    <description>${esc(p.desc)}</description>
+  </item>`).join("\n")}
+</channel>
+</rss>
+`);
+}
 
 const today = new Date().toISOString().slice(0, 10);
 const entry = (loc, de, en, freq) => `  <url>

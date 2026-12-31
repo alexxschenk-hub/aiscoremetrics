@@ -1,0 +1,28 @@
+name: Bluesky-Beiträge
+
+on:
+  schedule:
+    - cron: "41 15 * * *"   # täglich 15:41 UTC; der Vergleich der Woche kommt dienstags
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bluesky
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Neue Artikel und Vergleich der Woche posten
+        run: node scripts/bluesky.mjs
+        env:
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}

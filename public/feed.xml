@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI Score Metrics – Blog</title>
+  <link>https://aiscoremetrics.com/blog/</link>
+  <description>Kaufberatung und Vergleiche für lokale LLMs: Grafikkarten, Mac Studio, DGX Spark und wie viel VRAM du wirklich brauchst – mit Zahlen aus dem AI-Score-Metrics-Rechner.</description>
+  <language>de</language>
+  <atom:link href="https://aiscoremetrics.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Qwen4-35B-A3B lokal: Welche Hardware reicht wirklich?</title>
+    <link>https://aiscoremetrics.com/blog/qwen4-35b-a3b-hardware/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/blog/qwen4-35b-a3b-hardware/</guid>
+    <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Die 4-Bit-Datei von Qwen4-35B-A3B ist 35 GB groß und läuft trotzdem auf einer 24-GB-Karte. Speicherbedarf, Tokens/s und der Ollama-Fehler, der das Modell ausbremst.</description>
+  </item>
+  <item>
+    <title>Muse Glimmer 1.5 vs. Qwen4-35B-A3B: Welches Modell für 24 GB?</title>
+    <link>https://aiscoremetrics.com/blog/muse-glimmer-1-5-vs-qwen4-35b-a3b/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/blog/muse-glimmer-1-5-vs-qwen4-35b-a3b/</guid>
+    <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Metas Muse Glimmer 1.5 und Qwen4-35B-A3B im Vergleich: Speicherbedarf, Tokens/s, Benchmarks und warum das schnellere Modell nicht immer zuerst fertig ist.</description>
+  </item>
+  <item>
+    <title>Beste GPU für lokale LLMs 2026 – Kaufberatung</title>
+    <link>https://aiscoremetrics.com/blog/beste-gpu-lokale-llms-2026/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/blog/beste-gpu-lokale-llms-2026/</guid>
+    <pubDate>Wed, 28 Oct 2026 08:00:00 GMT</pubDate>
+    <description>Welche Grafikkarte für lokale KI? GPU-Empfehlungen nach Budget von 570 bis 6.000 €, dazu RTX 4090 vs. RTX 3090 vs. RX 7900 XTX mit Tokens/s, VRAM und Bildzeiten.</description>
+  </item>
+  <item>
+    <title>RTX 5090 vs. Mac Studio M5 Ultra – was lohnt sich für KI?</title>
+    <link>https://aiscoremetrics.com/blog/rtx-5090-vs-mac-studio-m5-ultra/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/blog/rtx-5090-vs-mac-studio-m5-ultra/</guid>
+    <pubDate>Wed, 28 Oct 2026 08:00:00 GMT</pubDate>
+    <description>RTX 5090 oder Mac Studio M5 Ultra für lokale LLMs? Direktvergleich bei Tokens/s, Speicher, Wartezeit, Bildgenerierung, Stromverbrauch und Preis – mit klarer Empfehlung.</description>
+  </item>
+  <item>
+    <title>DGX Spark vs. Mac Studio – NVIDIAs neuer Mini-PC im Vergleich</title>
+    <link>https://aiscoremetrics.com/blog/dgx-spark-vs-mac-studio/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/blog/dgx-spark-vs-mac-studio/</guid>
+    <pubDate>Wed, 28 Oct 2026 08:00:00 GMT</pubDate>
+    <description>Lohnt sich der NVIDIA DGX Spark mit 128 GB für lokale LLMs? Vergleich mit Mac Studio M5 Max, M5 Ultra und Ryzen AI Max+ 395 bei Tokens/s, Speicher, Preis und Software.</description>
+  </item>
+  <item>
+    <title>Wie viel VRAM brauche ich? LLM-Modelle und GPU-Speicher erklärt</title>
+    <link>https://aiscoremetrics.com/blog/wie-viel-vram-brauche-ich/</link>
+    <guid isPermaLink="true">https://aiscoremetrics.com/blog/wie-viel-vram-brauche-ich/</guid>
+    <pubDate>Wed, 28 Oct 2026 08:00:00 GMT</pubDate>
+    <description>VRAM-Bedarf für lokale LLMs berechnen: einfache Formel, Tabelle von 9B bis 671B, Einfluss von Quantisierung und Kontext – und warum die Bandbreite das Tempo bestimmt.</description>
+  </item>
+</channel>
+</rss>

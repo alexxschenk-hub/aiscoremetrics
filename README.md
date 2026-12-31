@@ -101,9 +101,15 @@ Die Seite lädt ihre Daten per `fetch`. Direkt als Datei geöffnet (`file://`) f
 - **Workstation-Karten:** Feld `"ws": true` blendet sie im Filter „Workstation“ ein.
 - **Neue GPU:** Eintrag in `devices.json` ergänzen und `"source": { "gpuprix": "<slug>", "metric": "low" }` setzen. Der Slug ist der letzte Teil der gpuprix-URL, z. B. `geforce-rtx-5080`.
 - **`metric`:** `instock` (Standard) = günstigste lieferbare Karte, fällt auf `low` zurück, wenn nichts lieferbar ist. `low` = Tiefstpreis inkl. nicht lieferbarer Angebote, `median3m` = 3-Monats-Median.
-- **Manueller Preis:** `"override": { "price": 6000, "note": "Geizhals", "date": "2026-10-10T00:00:00Z" }` in `devices.json` hat Vorrang vor der automatischen Quelle. Zum Zurückschalten das Feld wieder löschen. Aktuell gesetzt für die RTX 5090 (Geizhals) und die RTX PRO 4500 (Amazon), weil gpuprix für Deutschland nur Alternate auswertet.
+- **Manueller Preis:** `"override": { "price": 6000, "note": "Geizhals", "date": "2026-10-10T00:00:00Z" }` in `devices.json` hat Vorrang vor der automatischen Quelle. Zum Zurückschalten das Feld wieder löschen. Aktuell gesetzt für die RTX 5090 (Geizhals), weil gpuprix für Deutschland nur Alternate auswertet.
 - **SEO-Teile:** `public/index.html` ist die deutsche Seite und zugleich die Vorlage. `npm run seo` erzeugt daraus `public/en/index.html` (Englisch), Meta-Tags mit hreflang und Canonical je Sprache, die `<noscript>`-Gerätetabelle, das FAQPage-JSON-LD je Sprache und `sitemap.xml`. Die GitHub Action „SEO-Seiten bauen“ macht das bei jedem Push auf `index.html`, `devices.json` oder das Script automatisch. Texte für Titel und Description stehen in `scripts/build-seo.mjs` (META).
 - **Preissprung-Schutz:** Ändert sich ein Preis an einem Tag um mehr als das Doppelte, behält das Script den alten Wert und schreibt eine Warnung ins Action-Log.
+
+## Bluesky
+
+`scripts/bluesky.mjs` läuft täglich per Action „Bluesky-Beiträge“. Es postet neue Blogartikel (höchstens einen pro Lauf, nicht älter als 14 Tage) und dienstags einen Vergleich aus der Liste `PAIRS`. Vorschau ohne Anmeldung: `node scripts/bluesky.mjs --dry-run --all`.
+
+Einrichten unter Settings → Secrets and variables → Actions: Variable `BLUESKY_HANDLE` (z. B. `name.bsky.social`) und Secret `BLUESKY_APP_PASSWORD`. Zum Abschalten beide löschen.
 
 ## Gut zu wissen
 
