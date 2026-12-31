@@ -30,6 +30,39 @@ Stand: 12.10.2026. Gilt für die Modelle, die mit dem Kommentar „Weitere Model
 | dsv4pro | DeepSeek V4 Pro | 1,6T / 49B | 849,68 GB | unsloth/DeepSeek-V4-Pro-0813-GGUF UD-Q4_K_XL (nativ FP4-Experten, Download 865 GB) | Modellkarte: 10 % des KV-Cache von V3.2 (≈ 70 KB/Token) | 0,008 |
 | kimik3 | Kimi K3 | 2,8T / 104B | 1.508,67 GB | unsloth/Kimi-K3-GGUF UD-Q4_K_XL (nativ MXFP4-QAT, Download 1,56 TB) | MLA: 24 Gated-MLA-L (69 KDA) · (512 + 64) · 2 B = 27.648 B | 0,028 |
 
+## Ergänzt am 31.12.2026
+
+Auswahl: allgemeine Sprachmodelle eigenständiger Labore mit veröffentlichter 4-Bit-GGUF-Datei unter 450 GB. Nicht dabei: Feintunings, Spezialmodelle (Medizin, Embeddings, GUI) und die Billionen-Klasse (Kimi K3.1 Pro, Amazon Ergo, Mistral Large 4), die auf kein Gerät passt. KV-Cache aus den `config.json` der Originale (nur Schichten, die mit dem Kontext wachsen), INTELLECT-4 geschätzt.
+
+| ID | gesamt / aktiv | GB | kv | Quelle Größe (ohne Angabe: Q4_K_M) |
+|---|---|---|---|---|
+| nanb43_3 | 4.2 / 6.8 | 2.79 | 0.185 | Nanbeige/Nanbeige4.3-3B-GGUF |
+| granite42_8 | 8 / 8 | 5.35 | 0.168 | ibm-granite/granite-4.2-8b-GGUF |
+| ornith15_9 | 9 / 9 | 5.78 | 0.034 | ornith-ai/Ornith-1.5-9B-GGUF |
+| minicpm5_15 | 15 / 2.5 | 9.78 | 0.029 | bartowski/MiniCPM5-15B-A2.5B-GGUF |
+| inkling2mini | 26.4 / 5.4 | 16.61 | 0.034 | unsloth/Inkling-2-Mini-GGUF UD-Q4_K_M |
+| bonsai25_27 | 27.8 / 27.8 | 7.67 | 0.067 | prism-ml/Ternary-Bonsai-2.5-27B-GGUF Q2_0 |
+| granite42_30 | 28.9 / 28.9 | 17.72 | 0.268 | ibm-granite/granite-4.2-30b-GGUF |
+| glimmer15 | 27.8 / 27.8 | 17.31 | 0.014 | bartowski/Muse-Glimmer-1.5-30B-GGUF |
+| nemo35light | 31.6 / 3 | 25.27 | 0.006 | unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF UD-Q4_K_M |
+| cascade3 | 31.6 / 3 | 24.73 | 0.006 | bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF |
+| nanb43_33 | 33.1 / 33.1 | 20.79 | 0.218 | bartowski/Nanbeige_Nanbeige4.3-33B-GGUF |
+| qwen4_35 | 35 / 3 | 20.52 | 0.021 | unsloth/Qwen4-35B-A3B-GGUF UD-IQ4_XS, Teil 1 (ohne 11,52 GB Engram) |
+| q3cnext | 80 / 3 | 48.53 | 0.025 | unsloth/Qwen3-Coder-Next-GGUF |
+| m5nano | 95.2 / 6.7 | 55.18 | 0.008 | grokked-it/Mistral-5-Nano-95B-A7B-Preview-GGUF MXFP4 |
+| laguna21 | 118 / 8 | 71.76 | 0.05 | bartowski/Laguna-S-2.1-GGUF |
+| ling32air | 124 / 5.5 | 80.39 | 0.008 | bartowski/Ling-3.2-air-GGUF |
+| q38fnext | 125 / 6 | 82.53 | 0.025 | unsloth/Qwen3.8-Flash-Next-GGUF UD-Q4_K_XL (ohne 28,8 GB Engram) |
+| hy41flash | 155.5 / 11.3 | 97.81 | 0.014 | Xylolabs/Hy4.1-flash-GGUF (ohne 35,64 GB Engram) |
+| intellect4 | 284 / 13 | 166.35 | 0.004 | bartowski/INTELLECT-4-GGUF |
+| m5flash | 422.1 / 24.1 | 243.01 | 0.013 | antirez/mistral-5-flash-gguf MXFP4 |
+| ling33flash | 560 / 25 | 340.9 | 0.011 | Xylolabs/Ling-3.3-flash-GGUF |
+| inkling2small | 594 / 17 | 354.15 | 0.034 | unsloth/Inkling-2-Small-GGUF UD-Q4_K_XL |
+| glm54 | 744 / 54 | 427.6 | 0.092 | Xylolabs/GLM-5.4-GGUF |
+| dsv41flash | 552 / 16 | 297.9 | 0.0009 | unsloth/DeepSeek-V4.1-Flash-1214-GGUF UD-Q4_K_XL (ohne 208,9 GB Teil mit Engram) |
+
+Geloopte Modelle: Nanbeige4.3 3B (`num_loops` 2), Inkling 2 Mini (3 Durchläufe, 5,4B effektiv laut Modellkarte), GLM-5.4 (28 von 78 Schichten doppelt, 40B → 54B geschätzt).
+
 Architekturdaten aus den jeweiligen `config.json` (bzw. `params.json` bei Mistral Large 3) der Original-Repos auf Hugging Face, Gesamt-/Aktivparameter aus den Modellkarten.
 
 ## Einsatzzwecke
@@ -46,7 +79,7 @@ Architekturdaten aus den jeweiligen `config.json` (bzw. `params.json` bei Mistra
 
 ## Intelligenz-Score (ECI)
 
-- Quelle: Epoch Capabilities Index, CSV `https://epoch.ai/data/eci_scores.csv`, Stand 11.10.2026. Bestwert: Claude Opus 5.5 = 167,33.
+- Quelle: Epoch Capabilities Index, CSV `https://epoch.ai/data/eci_scores.csv`, Stand 31.12.2026. Bestwert: GPT-Ada = 177,67.
 - Im Code: `ECI` in `public/index.html` (Wert, 90-%-Intervall, Modellname bei Epoch). Nur Modelle mit eigenem Epoch-Eintrag bekommen einen Wert; die übrigen zeigen „kein ECI-Wert“ (Mistral Large 3, Mistral Small 4, Ministral 3 3B, Gemma 4 E2B/E4B/12B, Devstral Small 24B, Qwen3-Coder 30B-A3B, GLM-4.5-Air, Qwen3.5 122B-A10B). Der alte „Ministral 3B“ (2024) bei Epoch ist ein anderes Modell als Ministral 3 3B.
 - DeepSeek V4 Pro: Epoch-Eintrag „DeepSeek V4 Pro 0813“ (155,3), passend zur verwendeten 0813-GGUF; die April-Preview steht bei 149,1.
 - Quantisierung: Epoch bewertet in voller Präzision. Ab Q4 wird der Epoch-Wert unverändert gezeigt (Verlust liegt innerhalb des Intervalls), Q3_K_M × 0,96 und Q2_K × 0,92 als markierte Schätzung.

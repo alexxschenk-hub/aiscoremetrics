@@ -187,7 +187,7 @@ const AFF_NOTE = {
   en: "As an Amazon Associate I earn from qualifying purchases. Links marked “ad” are partner links; the price stays the same for you."
 };
 // Kasten mit Partnerlinks für Blog und Preisverlauf; leer, solange kein Tag eingetragen ist
-const POST_DEVICES = { "best-gpu": ["5060ti", "rx9070xt", "5070ti", "rx7900xtx", "5090"], vram: ["5060ti", "5070ti", "rx7900xtx", "5090"], "5090-vs-m5-ultra": ["5090", "m5u96"], "dgx-spark": ["dgx-spark-128", "m5max"],
+const POST_DEVICES = { "best-gpu": ["5060ti", "rx9070xt", "5070ti", "5090"], vram: ["5060ti", "5070ti", "rx7900xtx", "5090"], "5090-vs-m5-ultra": ["5090", "m5u96"], "dgx-spark": ["dgx-spark-128", "m5max"],
   "qwen4-hardware": ["rx7900xtx", "5090", "r9700"], "glimmer-vs-qwen4": ["rx7900xtx", "5090", "r9700"] };
 function buyBox(ids, lang) {
   if (!affiliate.tag || !ids.length) return "";
@@ -417,7 +417,7 @@ function blogPost(p) {
     </section>`;
   return layout({ lang, title: `${p.title} | AI Score Metrics`, desc: p.desc, urls, hrefs: { [lang]: postPath(p), [o.lang]: postPath(o) },
     head: `<meta property="article:published_time" content="${p.date}">\n${ldScript(ld)}\n`, h1: p.title,
-    top: `<p class="post-meta"><time datetime="${p.date}">${fmtDate(p.date, lang)}</time> · ${b.read(mins)}</p>
+    top: `<p class="post-meta"><time datetime="${p.date}">${fmtDate(p.date, lang)}</time>${p.updated ? ` · ${lang === "de" ? "aktualisiert am" : "updated"} <time datetime="${p.updated}">${fmtDate(p.updated, lang)}</time>` : ""} · ${b.read(mins)}</p>
     <div class="page-top"><a class="back-btn" href="/${blogSlug(lang)}/">${esc(b.all)}</a>${tocNav(sections, lang)}</div>`,
     cls: "blog", body: `${body}\n    ${tail}`, current: "blog" });
 }

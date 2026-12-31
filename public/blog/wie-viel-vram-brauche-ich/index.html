@@ -33,7 +33,7 @@
   "description": "VRAM-Bedarf für lokale LLMs berechnen: einfache Formel, Tabelle von 9B bis 671B, Einfluss von Quantisierung und Kontext – und warum die Bandbreite das Tempo bestimmt.",
   "inLanguage": "de",
   "datePublished": "2026-10-28",
-  "dateModified": "2026-10-28",
+  "dateModified": "2026-12-31",
   "image": "https://aiscoremetrics.com/og-image.png",
   "url": "https://aiscoremetrics.com/blog/wie-viel-vram-brauche-ich/",
   "mainEntityOfPage": "https://aiscoremetrics.com/blog/wie-viel-vram-brauche-ich/",
@@ -155,7 +155,7 @@ td.num, th.num { text-align: right; }
 .price .edited { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .src { display: block; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .src.est { color: var(--warn); }
-.dots { display: flex; gap: 3px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-width: 249px; max-width: 361px; }
 .dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--muted); }
 .dot.on { background: var(--accent); border-color: var(--accent); }
 .dot.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -556,7 +556,7 @@ tbody tr:hover { background: var(--accent-soft); }
       </div>
     </div>
     <h1>Wie viel VRAM brauche ich? LLM-Modelle und GPU-Speicher erklärt</h1>
-    <p class="post-meta"><time datetime="2026-10-28">28. Oktober 2026</time> · 4 Min. Lesezeit</p>
+    <p class="post-meta"><time datetime="2026-10-28">28. Oktober 2026</time> · aktualisiert am <time datetime="2026-12-31">31. Dezember 2026</time> · 4 Min. Lesezeit</p>
     <div class="page-top"><a class="back-btn" href="/blog/">← Alle Artikel</a><nav class="toc" aria-label="Inhalt"><span class="lab">Inhalt</span><a href="#die-formel">Die Formel</a><a href="#tabelle-welches-modell-braucht-wie-viel">Tabelle: Welches Modell braucht wie viel?</a><a href="#quantisierung-weniger-bits-weniger-speicher">Quantisierung: weniger Bits, weniger Speicher</a><a href="#kontext-der-unterschaetzte-speicherfresser">Kontext: der unterschätzte Speicherfresser</a><a href="#bandbreite-warum-passen-nicht-reicht">Bandbreite: warum passen nicht reicht</a><a href="#sonderfall-mac-und-mini-pcs">Sonderfall Mac und Mini-PCs</a><a href="#kurz-zusammengefasst">Kurz zusammengefasst</a></nav></div>
   </header>
   <main class="page-body blog">
@@ -581,16 +581,21 @@ tbody tr:hover { background: var(--accent-soft); }
           <tr><td>Qwen3.5 9B</td><td class="num">9B</td><td class="num">8,3 GB</td><td class="num">10,5 GB</td><td>12-GB-Karte</td></tr>
           <tr><td>Gemma 4 12B</td><td class="num">12B</td><td class="num">9,3 GB</td><td class="num">12,9 GB</td><td>12-GB-Karte</td></tr>
           <tr><td>gpt-oss-20b</td><td class="num">21B (MoE)</td><td class="num">15,3 GB</td><td class="num">nativ MXFP4</td><td>16 GB (knapp) / 24 GB</td></tr>
+          <tr><td>Ternary Bonsai 2.5 27B</td><td class="num">27B</td><td class="num">10,8 GB</td><td class="num">nur 2 Bit</td><td>12-GB-Karte</td></tr>
+          <tr><td>Muse Glimmer 1.5</td><td class="num">28B</td><td class="num">18,8 GB</td><td class="num">29,6 GB</td><td>24-GB-Karte</td></tr>
           <tr><td>Qwen3.6 27B</td><td class="num">27B</td><td class="num">19,9 GB</td><td class="num">29,8 GB</td><td>24-GB-Karte</td></tr>
           <tr><td>Qwen3-Coder 30B-A3B</td><td class="num">30B (MoE)</td><td class="num">22,7 GB</td><td class="num">32,6 GB</td><td>24-GB-Karte</td></tr>
+          <tr><td>Qwen4 35B-A3B*</td><td class="num">35B (MoE)</td><td class="num">22,2 GB</td><td class="num">38,2 GB</td><td>24-GB-Karte</td></tr>
+          <tr><td>Mistral 5 Nano</td><td class="num">95B (MoE)</td><td class="num">56,4 GB</td><td class="num">nativ MXFP4</td><td>Mac / Mini-PC ab 96 GB</td></tr>
           <tr><td>Llama 3.3 70B</td><td class="num">70B</td><td class="num">53,4 GB</td><td class="num">74,5 GB</td><td>Mac / Mini-PC ab 96 GB</td></tr>
           <tr><td>gpt-oss-120b</td><td class="num">117B (MoE)</td><td class="num">66,2 GB</td><td class="num">nativ MXFP4</td><td>Mac / Mini-PC ab 96 GB</td></tr>
           <tr><td>Qwen3.5 122B-A10B</td><td class="num">122B (MoE)</td><td class="num">77,6 GB</td><td class="num">130 GB</td><td>128 GB gemeinsamer Speicher</td></tr>
           <tr><td>Qwen3 235B-A22B</td><td class="num">235B (MoE)</td><td class="num">149 GB</td><td class="num">249 GB</td><td>Mac Studio 256 GB</td></tr>
-          <tr><td>DeepSeek V3.1</td><td class="num">671B (MoE)</td><td class="num">407 GB</td><td class="num">708 GB</td><td>Mac Studio 512 GB</td></tr>
+          <tr><td>DeepSeek V3.1</td><td class="num">671B (MoE)</td><td class="num">407 GB</td><td class="num">708 GB</td><td>Mac Studio 512 GB (Limit angehoben)</td></tr>
         </tbody>
       </table></div>
-      <p>Alle 29 Modelle des Rechners mit Speicherbalken für jedes Gerät findest du im <a href="/">Rechner</a> unter „Speicherauslastung“.</p>
+      <p class="hint">* Mit 4 Bit (UD-IQ4_XS) und ohne die Nachschlagetabelle, die auf der SSD bleiben kann. Mehr dazu in <a href="/blog/qwen4-35b-a3b-hardware/">Qwen4-35B-A3B lokal</a>.</p>
+      <p>Alle Modelle des Rechners mit Speicherbalken für jedes Gerät findest du im <a href="/">Rechner</a> unter „Speicherauslastung“.</p>
     </section>
 
     <section class="panel" id="quantisierung-weniger-bits-weniger-speicher"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🗜️</span><span>Quantisierung: weniger Bits, weniger Speicher</span></h2>
@@ -622,7 +627,7 @@ tbody tr:hover { background: var(--accent-soft); }
     </section>
 
     <section class="panel" id="kurz-zusammengefasst"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">✅</span><span>Kurz zusammengefasst</span></h2>
-      <div class="verdict-box"><p><strong>12 GB</strong> für Modelle bis 12B · <strong>16 GB</strong> für bis zu 14B und gpt-oss-20b mit kurzem Kontext · <strong>24 GB</strong> für 27B-Modelle und 30B-MoE · <strong>32 GB</strong> für mehr Kontext · <strong>96–128 GB gemeinsamer Speicher</strong> für 70B und gpt-oss-120b · <strong>256 GB und mehr</strong> für die ganz großen MoE-Modelle.</p></div>
+      <div class="verdict-box"><p><strong>12 GB</strong> für Modelle bis 12B · <strong>16 GB</strong> für bis zu 14B und gpt-oss-20b mit kurzem Kontext · <strong>24 GB</strong> für 27B-Modelle, Muse Glimmer 1.5 und Qwen4 35B-A3B · <strong>32 GB</strong> für mehr Kontext · <strong>96–128 GB gemeinsamer Speicher</strong> für 70B, Mistral 5 Nano und gpt-oss-120b · <strong>256 GB und mehr</strong> für die ganz großen MoE-Modelle.</p></div>
       <p>Welche Hardware dazu passt, steht in der <a href="/blog/beste-gpu-lokale-llms-2026/">GPU-Kaufberatung 2026</a> – oder du lässt dir vom <a href="/#berater">Kaufberater</a> drei Geräte vorschlagen.</p>
     </section>
     

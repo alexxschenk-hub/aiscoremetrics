@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://aiscoremetrics.com/en/">
 <meta property="og:site_name" content="AI Score Metrics">
 <meta property="og:title" content="GPU comparison on AI Score Metrics – which hardware for local LLMs?">
-<meta property="og:description" content="124 devices, 29 LLMs: tokens/s, VRAM needs, memory usage and value for money for local AI, side by side.">
+<meta property="og:description" content="124 devices, 52 LLMs: tokens/s, VRAM needs, memory usage and value for money for local AI, side by side.">
 <meta property="og:image" content="https://aiscoremetrics.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GPU comparison on AI Score Metrics – which hardware for local LLMs?">
-<meta name="twitter:description" content="124 devices, 29 LLMs: tokens/s, VRAM needs, memory usage and value for money for local AI, side by side.">
+<meta name="twitter:description" content="124 devices, 52 LLMs: tokens/s, VRAM needs, memory usage and value for money for local AI, side by side.">
 <meta name="twitter:image" content="https://aiscoremetrics.com/og-image.png">
 <script type="application/ld+json">
 {
@@ -160,7 +160,7 @@ td.num, th.num { text-align: right; }
 .price .edited { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .src { display: block; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .src.est { color: var(--warn); }
-.dots { display: flex; gap: 3px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-width: 249px; max-width: 361px; }
 .dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--muted); }
 .dot.on { background: var(--accent); border-color: var(--accent); }
 .dot.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -795,27 +795,50 @@ tbody tr:hover { background: var(--accent-soft); }
       cache: { localLayers: 50, globalLayers: 10, localHeads: 16, globalHeads: 4, localDim: 256, globalDim: 512, window: 1024 } },
     // Weitere Modelle: Quellen, GGUF-Dateigrößen und KV-Cache-Herleitung in docs/model-research.md
     { id: "ministral3",name: "Ministral 3 3B",      tp: 3.4, ap: 3.4,  dense: true, gb: 2.15, agb: 1.9,  kv: 0.109, use: ["chat"] },
+    { id: "nanb43_3", name: "Nanbeige4.3 3B", tp: 4.2, ap: 6.8, dense: true, loop: true, gb: 2.79, agb: 4.56, kv: 0.185, use: ["coding", "chat"] },
     { id: "l31_8",     name: "Llama 3.1 8B",        tp: 8,   ap: 8,    dense: true, gb: 4.9,  agb: 4.65, kv: 0.134, use: ["chat"] },
+    { id: "granite42_8", name: "Granite 4.2 8B", tp: 8, ap: 8, dense: true, gb: 5.35, agb: 5.1, kv: 0.168, use: ["coding", "chat"] },
     { id: "q35_9",     name: "Qwen3.5 9B",          tp: 9,   ap: 9,    dense: true, gb: 6.0,  agb: 5.5,  kv: 0.04,  use: ["chat"] },
+    { id: "ornith15_9", name: "Ornith 1.5 9B", tp: 9, ap: 9, dense: true, gb: 5.78, agb: 5.2, kv: 0.034, use: ["coding", "chat"] },
+    { id: "minicpm5_15", name: "MiniCPM5 15B-A2.5B", tp: 15, ap: 2.5, eff: 0.55, gb: 9.78, agb: 1.63, kv: 0.029, use: ["coding", "chat"] },
     { id: "gptoss20",  name: "gpt-oss-20b",         tp: 21,  ap: 3.6,  eff: 0.55, bpw: 4.25, gb: 13.0, agb: 2.0, kv: 0.04, use: ["coding", "chat"] },
     { id: "devstral24",name: "Devstral Small 24B",  tp: 24,  ap: 23.6, dense: true, gb: 14.3, agb: 14.3, kv: 0.16,  use: ["coding"] },
+    { id: "inkling2mini", name: "Inkling 2 Mini", tp: 26.4, ap: 5.4, eff: 0.55, gb: 16.61, agb: 3.4, kv: 0.034, use: ["coding", "chat"] },
+    { id: "bonsai25_27", name: "Ternary Bonsai 2.5 27B (2 Bit)", tp: 27.8, ap: 27.8, dense: true, fixed: true, gb: 7.67, agb: 7.3, kv: 0.067, use: ["coding", "chat"] },
     { id: "q38_27",    name: "Qwen3.8 27B",         tp: 27.8,ap: 27.8, dense: true, gb: 16.5, agb: 15.7, kv: 0.067, use: ["coding", "chat"] },
     { id: "qwen36_27", name: "Qwen3.6 27B",         tp: 27,  ap: 27,   dense: true, gb: 17.0, agb: 16.4, kv: 0.06,  use: ["coding", "chat"] },
+    { id: "granite42_30", name: "Granite 4.2 30B", tp: 28.9, ap: 28.9, dense: true, gb: 17.72, agb: 17.45, kv: 0.268, use: ["coding", "chat"] },
+    { id: "glimmer15", name: "Muse Glimmer 1.5 30B", tp: 27.8, ap: 27.8, dense: true, gb: 17.31, agb: 16.5, kv: 0.014, use: ["coding", "chat"] },
     { id: "moe30",     name: "Qwen3-Coder 30B-A3B", tp: 30.5,ap: 3.3,  eff: 0.55, gb: 18.6, agb: 2.0,  kv: 0.098, use: ["coding"] },
+    { id: "nemo35light", name: "Nemotron 3.5 Lightning 30B-A3B", tp: 31.6, ap: 3, eff: 0.55, bpw: 6.4, gb: 25.27, agb: 2.4, kv: 0.006, use: ["coding", "chat"] },
+    { id: "cascade3", name: "Nemotron Cascade-3 30B-A3B", tp: 31.6, ap: 3, eff: 0.55, bpw: 6.26, gb: 24.73, agb: 2.35, kv: 0.006, use: ["coding"] },
+    { id: "nanb43_33", name: "Nanbeige4.3 33B", tp: 33.1, ap: 33.1, dense: true, gb: 20.79, agb: 20.1, kv: 0.218, use: ["coding", "chat"] },
+    { id: "qwen4_35", name: "Qwen4 35B-A3B", tp: 35, ap: 3, eff: 0.55, bpw: 4.44, gb: 20.52, agb: 1.76, kv: 0.021, use: ["coding", "chat"] },
     { id: "qwen36_35", name: "Qwen3.6 35B-A3B",     tp: 35,  ap: 3,    eff: 0.55, gb: 21.5, agb: 1.9,  kv: 0.05,  use: ["coding", "chat"] },
     { id: "d70",       name: "Llama 3.3 70B",       tp: 70.6,ap: 70.6, dense: true, gb: 42.5, agb: 42.5, kv: 0.31,  use: ["chat", "large"] },
+    { id: "q3cnext", name: "Qwen3-Coder-Next 80B-A3B", tp: 80, ap: 3, eff: 0.55, gb: 48.53, agb: 1.82, kv: 0.025, use: ["coding"] },
+    { id: "m5nano", name: "Mistral 5 Nano 95B-A7B", tp: 95.2, ap: 6.7, eff: 0.55, bpw: 4.64, gb: 55.18, agb: 3.88, kv: 0.008, use: ["coding", "chat", "large"] },
     { id: "moe120",    name: "gpt-oss-120b",        tp: 117, ap: 5.1,  eff: 0.55, bpw: 4.25, gb: 63.0, agb: 2.9, kv: 0.07, use: ["coding", "large"] },
     { id: "glm45air",  name: "GLM-4.5-Air",         tp: 106, ap: 12,   eff: 0.55, gb: 64.0, agb: 7.3,  kv: 0.19,  use: ["coding", "large"] },
     { id: "msmall4",   name: "Mistral Small 4 119B",tp: 119, ap: 6.5,  eff: 0.55, gb: 73.8, agb: 4.0,  kv: 0.024, use: ["coding", "chat", "large"] },
+    { id: "laguna21", name: "Laguna S 2.1", tp: 118, ap: 8, eff: 0.55, gb: 71.76, agb: 4.88, kv: 0.05, use: ["coding", "large"] },
+    { id: "ling32air", name: "Ling 3.2 Air", tp: 124, ap: 5.5, eff: 0.55, gb: 80.39, agb: 3.57, kv: 0.008, use: ["coding", "chat", "large"] },
+    { id: "q38fnext", name: "Qwen3.8-Flash-Next", tp: 125, ap: 6, eff: 0.55, gb: 82.53, agb: 3.96, kv: 0.025, use: ["coding", "chat", "large"] },
     { id: "q35_122",   name: "Qwen3.5 122B-A10B",   tp: 122, ap: 10,   eff: 0.55, gb: 74.0, agb: 6.1,  kv: 0.08,  use: ["chat", "large"] },
+    { id: "hy41flash", name: "Hy4.1 Flash", tp: 155.5, ap: 11.3, eff: 0.55, gb: 97.81, agb: 7.1, kv: 0.014, use: ["coding", "chat", "large"] },
     { id: "moe235",    name: "Qwen3 235B-A22B",     tp: 235, ap: 22,   eff: 0.55, gb: 142,  agb: 13.4, kv: 0.19,  use: ["large"] },
+    { id: "intellect4", name: "INTELLECT-4", tp: 284, ap: 13, eff: 0.55, gb: 166.35, agb: 7.6, kv: 0.004, use: ["coding", "large"] },
     { id: "glm53flash",name: "GLM-5.3-Flash",       tp: 320, ap: 18,   eff: 0.55, gb: 199.7,agb: 11.2, kv: 0.012, use: ["coding", "large"] },
     { id: "llama4mav", name: "Llama 4 Maverick",    tp: 400, ap: 17,   eff: 0.55, gb: 242.8,agb: 10.3, kv: 0.201, use: ["chat", "large"] },
     { id: "q35_397",   name: "Qwen3.5 397B-A17B",   tp: 397, ap: 17,   eff: 0.55, gb: 244.1,agb: 10.5, kv: 0.031, use: ["chat", "large"] },
+    { id: "m5flash", name: "Mistral 5 Flash 422B-A24B", tp: 422.1, ap: 24.1, eff: 0.55, bpw: 4.6, gb: 243.01, agb: 13.9, kv: 0.013, use: ["coding", "chat", "large"] },
+    { id: "ling33flash", name: "Ling 3.3 Flash", tp: 560, ap: 25, eff: 0.55, gb: 340.9, agb: 15.2, kv: 0.011, use: ["coding", "chat", "large"] },
+    { id: "inkling2small", name: "Inkling 2 Small", tp: 594, ap: 17, eff: 0.55, gb: 354.15, agb: 10.1, kv: 0.034, use: ["coding", "chat", "large"] },
     { id: "nemo3ultra",name: "Nemotron 3 Ultra",    tp: 550, ap: 55,   eff: 0.55, gb: 359.2,agb: 35.9, kv: 0.013, use: ["chat", "large"] },
     { id: "dsv3",      name: "DeepSeek V3.1",       tp: 671, ap: 37,   eff: 0.55, gb: 404,  agb: 22.4, kv: 0.07,  use: ["large"] },
+    { id: "glm54", name: "GLM-5.4", tp: 744, ap: 54, eff: 0.55, gb: 427.6, agb: 31, kv: 0.092, use: ["coding", "large"] },
     { id: "mlarge3",   name: "Mistral Large 3",     tp: 675, ap: 41,   eff: 0.55, gb: 407,  agb: 24.7, kv: 0.072, use: ["chat", "large"] },
-    { id: "dsv41flash",name: "DeepSeek V4.1 Flash", tp: 552, ap: 16,   eff: 0.55, gb: 444.7,agb: 9.7,  kv: 0.0009,use: ["coding", "large"] },
+    { id: "dsv41flash",name: "DeepSeek V4.1 Flash 1214", tp: 552, ap: 16, eff: 0.55, bpw: 4.32, gb: 297.9, agb: 8.6, kv: 0.0009, use: ["coding", "large"] },
     { id: "dsv4pro",   name: "DeepSeek V4 Pro",     tp: 1600,ap: 49,   eff: 0.55, bpw: 4.25, gb: 850, agb: 26.0, kv: 0.008, use: ["large"] },
     { id: "kimik3",    name: "Kimi K3",             tp: 2800,ap: 104,  eff: 0.55, bpw: 4.31, gb: 1509, agb: 56.0, kv: 0.028, use: ["large"] }
   ];
@@ -854,23 +877,39 @@ tbody tr:hover { background: var(--accent-soft); }
     m.src = Object.keys(MEDIA_SRC).find((u) => MEDIA_SRC[u].includes(m.id)) || null; });
   MODELS.push(...MEDIA);
   // Einsatzzweck filtert die Modellauswahl; alpha gewichtet Generierung gegen Prompt-Verarbeitung
-  // Epoch Capabilities Index: epoch.ai/data/eci_scores.csv, Stand 11.10.2026 (Wert, 90-%-Intervall, Name bei Epoch).
+  // Epoch Capabilities Index: epoch.ai/data/eci_scores.csv, Stand 31.12.2026 (Wert, 90-%-Intervall, Name bei Epoch).
   // Modelle ohne eigenen Epoch-Eintrag bekommen bewusst keinen Wert (benchmark: null).
-  const ECI_TOP = { score: 167.33, model: "Claude Opus 5.5" };
+  const ECI_TOP = { score: 177.67, model: "GPT-Ada" };
   const ECI = {
-    kimik3: [157.45, 155.15, 160.03, "Kimi K3"], dsv4pro: [155.31, 153.48, 157.45, "DeepSeek V4 Pro 0813"],
-    dsv41flash: [154.9, 148.49, 157.33, "DeepSeek V4.1 Flash"], glm53flash: [151.88, 149.64, 153.95, "GLM-5.3-Flash"],
-    q38_27: [149.38, 147.3, 151.13, "Qwen 3.8 27B"], q35_397: [146.65, 144.86, 148.26, "Qwen3.5 397B-A17B"],
-    qwen36_27: [146.5, 144.31, 147.72, "Qwen3.6 27B"], nemo3ultra: [146.17, 143.89, 148.03, "Nemotron 3 Ultra"],
-    qwen36_35: [143.93, 141.21, 145.93, "Qwen 3.6 35B-A3B"], gemma4_31: [142.74, 140.25, 145.1, "Gemma 4 31B IT"],
-    gemma4_26: [141.85, 138.71, 143.42, "Gemma 4 26B A4B"], moe120: [139.93, 135.23, 142.78, "gpt-oss-120b"],
-    dsv3: [139.92, 135.44, 143.18, "DeepSeek-V3.1"], q35_9: [139.46, 136.25, 141.51, "Qwen3.5-9B"],
-    moe235: [139.35, 135.49, 140.84, "Qwen3-235B-A22B"], gptoss20: [137.82, 132.91, 139.61, "gpt-oss-20b"],
-    llama4mav: [132.2, 127.74, 134.28, "Llama 4 Maverick"], d70: [127.33, 121.79, 129.67, "Llama 3.3 70B"],
-    l31_8: [116.57, 106.21, 121.11, "Llama 3.1-8B"]
+    dsv41flash: [160.33, 157.49, 163.56, "DeepSeek V4.1 Flash 1214"],
+    m5flash: [160.05, 157.7, 162.75, "Mistral 5 Flash Preview"],
+    kimik3: [158.48, 156.51, 160.67, "Kimi K3"],
+    inkling2small: [158.35, 155.85, 161.14, "Inkling 2 Small"],
+    glm54: [157.48, 155.31, 159.84, "GLM-5.4"],
+    m5nano: [156.97, 154.75, 159.42, "Mistral 5 Nano Preview"],
+    glimmer15: [156.39, 154.21, 158.76, "Muse Glimmer 1.5"],
+    dsv4pro: [155.87, 154.04, 157.86, "DeepSeek V4 Pro 0813"],
+    glm53flash: [153.43, 151.67, 155.3, "GLM-5.3-Flash"],
+    inkling2mini: [150.88, 149.11, 152.74, "Inkling 2 Mini"],
+    qwen4_35: [150.69, 148.6, 152.84, "Qwen4-35B-A3B"],
+    q38_27: [150.66, 148.91, 152.49, "Qwen 3.8 27B"],
+    q35_397: [147.61, 145.52, 149.74, "Qwen3.5 397B-A17B"],
+    nemo3ultra: [146.85, 144.85, 148.8, "Nemotron 3 Ultra"],
+    qwen36_27: [146.67, 144.59, 148.82, "Qwen3.6 27B"],
+    gemma4_31: [145.9, 144.1, 147.73, "Gemma 4 31B IT"],
+    qwen36_35: [143.84, 142.0, 145.63, "Qwen 3.6 35B-A3B"],
+    gemma4_26: [141.24, 139.04, 143.46, "Gemma 4 26B A4B"],
+    dsv3: [140.77, 137.54, 143.95, "DeepSeek-V3.1"],
+    moe120: [139.6, 137.79, 141.35, "gpt-oss-120b"],
+    q35_9: [139.35, 137.17, 141.46, "Qwen3.5-9B"],
+    moe235: [138.38, 136.12, 140.53, "Qwen3-235B-A22B"],
+    gptoss20: [134.72, 132.21, 137.15, "gpt-oss-20b"],
+    llama4mav: [132.24, 129.8, 134.38, "Llama 4 Maverick"],
+    d70: [126.54, 123.55, 129.27, "Llama 3.3 70B"],
+    l31_8: [110.82, 104.47, 116.04, "Llama 3.1-8B"]
   };
   MODELS.forEach((m) => { const e = ECI[m.id];
-    m.benchmark = e ? { score: e[0], ci: [e[1], e[2]], maxScore: ECI_TOP.score, source: "Epoch AI ECI", sourceUrl: "https://epoch.ai/eci", note: `Epoch: „${e[3]}“, Stand 11.10.2026` } : null; });
+    m.benchmark = e ? { score: e[0], ci: [e[1], e[2]], maxScore: ECI_TOP.score, source: "Epoch AI ECI", sourceUrl: "https://epoch.ai/eci", note: `Epoch: „${e[3]}“, Stand 31.12.2026` } : null; });
   // Geschätzter Qualitätsverlust gegenüber dem Epoch-Wert (volle Präzision). Ab Q4 liegt er innerhalb des Konfidenzintervalls.
   const ECI_QUANT = { q3: 0.96, q2: 0.92 };
   function eciOf(m) {
@@ -899,7 +938,7 @@ tbody tr:hover { background: var(--accent-soft); }
   ];
   const QBASE = 4.85;   // Basis der Modellgrößen in MODELS (Q4_K_M), gpt-oss-120b: natives MXFP4
   function qm(m, qid = state.quant) {
-    if (m.media) return m;   // Bild/Video: feste Präzision je Modell
+    if (m.media || m.fixed) return m;   // fixed: nur in einer Quantisierung veröffentlicht; Bild/Video: feste Präzision je Modell
     const q = QUANTS.find((x) => x.id === qid) || QUANTS[2];
     const f = q.id === "q4_0" && m.qatGb ? m.qatGb / m.gb : m.bpw && q.id === "q4" ? 1 : q.bpw / (m.bpw || QBASE);   // gpt-oss: bei Q4 das native MXFP4
     return f === 1 ? m : Object.assign({}, m, { gb: m.gb * f, agb: m.agb * f });
@@ -1469,8 +1508,9 @@ tbody tr:hover { background: var(--accent-soft); }
     $("#px-img").innerHTML = MEDIA.filter((m) => m.media === "img").map((m) => `<option value="${m.id}">${esc(`${m.name} ${m.prec} · ${m.steps} ${L().steps}`)}</option>`).join("");
   }
   // Hersteller/Organisation eines LLMs für die Suche
-  const ORGS = [[/^qwen/i, "Alibaba Qwen"], [/^(llama)/i, "Meta"], [/^gemma/i, "Google"], [/^gpt-oss/i, "OpenAI"], [/^(mistral|ministral|devstral)/i, "Mistral AI"],
-    [/^deepseek/i, "DeepSeek"], [/^glm/i, "Zhipu Z.ai"], [/^kimi/i, "Moonshot"], [/^nemotron/i, "NVIDIA"],
+  const ORGS = [[/^qwen/i, "Alibaba Qwen"], [/^(llama|muse)/i, "Meta"], [/^gemma/i, "Google"], [/^gpt-oss/i, "OpenAI"], [/^(mistral|ministral|devstral)/i, "Mistral AI"],
+    [/^deepseek/i, "DeepSeek"], [/^glm/i, "Zhipu Z.ai"], [/^kimi/i, "Moonshot"], [/^nemotron/i, "NVIDIA"], [/^granite/i, "IBM"], [/^nanbeige/i, "Nanbeige"], [/^ornith/i, "Ornith AI"], [/^minicpm/i, "OpenBMB"], [/^inkling/i, "Thinking Machines"],
+    [/^ternary bonsai/i, "PrismML"], [/^laguna/i, "Poolside"], [/^ling/i, "Ant Group inclusionAI"], [/^hy4/i, "Tencent"], [/^intellect/i, "Prime Intellect"],
     [/^flux/i, "Black Forest Labs"], [/^sdxl/i, "Stability AI"], [/^z-image/i, "Alibaba Tongyi"], [/^hidream/i, "HiDream.ai"], [/^wan/i, "Alibaba Wan"],
     [/^hunyuan/i, "Tencent"], [/^ltx/i, "Lightricks"], [/^cogvideo/i, "Zhipu"], [/^minimax/i, "MiniMax Hailuo"]];
   const modelOrg = (m) => (ORGS.find(([re]) => re.test(m.name)) || [0, ""])[1];

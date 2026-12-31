@@ -16,11 +16,11 @@ for (const file of ['public/index.html', 'public/en/index.html']) {
   const gemma = MODELS.filter(m => m.id.startsWith('gemma4_'));
   const gpuRef = { kind: 'gpu', v: 'nvidia', mem: 24, eta: .6, bw: 1008, etaC: .5, tf: 330, pf: 1, imageSupported: true };
   assert.equal(gemma.length, 5);
-  // 29 Sprachmodelle + 17 Bild-/Videomodelle (Einsatzzweck „Bild & Video“)
+  // 52 Sprachmodelle + 17 Bild-/Videomodelle (Einsatzzweck „Bild & Video“)
   const LLMS = MODELS.filter(m => !m.media), MEDIA = MODELS.filter(m => m.media);
-  assert.equal(LLMS.length, 29);
+  assert.equal(LLMS.length, 52);
   assert.equal(MEDIA.length, 17);
-  assert.equal(MODELS.length, 46);
+  assert.equal(MODELS.length, 69);
   assert.equal(MEDIA.filter(m => m.media === 'img').length + MEDIA.filter(m => m.media === 'vid').length, MEDIA.length);
   // Bild/Video: feste Präzision, Speicherbedarf = Gewichte, Zeit pro Bild/Clip > 0, Quantisierung ändert nichts
   for (const m of MEDIA) {
@@ -41,14 +41,19 @@ for (const file of ['public/index.html', 'public/en/index.html']) {
   for (const m of LLMS) {
     for (const k of ['tp', 'ap', 'gb', 'agb']) assert.ok(Number.isFinite(m[k]) && m[k] > 0, `${m.id}.${k}`);
     assert.ok(m.cache || (Number.isFinite(m.kv) && m.kv > 0), `${m.id}.kv`);
-    assert.ok(m.ap <= m.tp && m.agb <= m.gb, `${m.id}: aktiv <= gesamt`);
+    assert.ok(m.loop || (m.ap <= m.tp && m.agb <= m.gb), `${m.id}: aktiv <= gesamt`);
     assert.ok(m.use.length && m.use.every(u => USE_IDS.includes(u)), `${m.id}.use`);
     if (!m.dense) assert.ok(m.eff === 0.55, `${m.id}: MoE braucht eff`);
   }
   // Neue Modelle: Q4_K_M-Größe aus den GGUF-Dateien, Speicherbedarf = gesamte Parameter
-  const q4 = { ministral3: 2.15, l31_8: 4.9, q38_27: 16.5, msmall4: 73.8, glm53flash: 199.7, llama4mav: 242.8, q35_397: 244.1, nemo3ultra: 359.2, mlarge3: 407, dsv41flash: 444.7, dsv4pro: 850, kimik3: 1509 };
+  const q4 = { ministral3: 2.15, l31_8: 4.9, q38_27: 16.5, msmall4: 73.8, glm53flash: 199.7, llama4mav: 242.8, q35_397: 244.1, nemo3ultra: 359.2, mlarge3: 407, dsv41flash: 297.9, dsv4pro: 850, kimik3: 1509 };
   state.quant = 'q4';
   for (const [id, gb] of Object.entries(q4)) close(qm(MODELS.find(m => m.id === id)).gb, gb);
+  // Veröffentlichte Messungen (RTX 4090 bzw. DGX Spark, ohne Drafter): Schätzung höchstens 15 % daneben
+  { const spark = { kind: 'minipc', v: 'nvidia', mem: 128, usable: 119, eta: .72, bw: 273, etaC: .3, tf: 125, pf: 1 };
+    for (const [id, dev, ctx, tg] of [['qwen4_35', gpuRef, 32768, 158], ['qwen4_35', spark, 4096, 54.1], ['glimmer15', spark, 4096, 11.6]]) { const v = calc(dev, MODELS.find(m => m.id === id), ctx).tg; assert.ok(Math.abs(v / tg - 1) < .15, `${id}: ${v} statt ${tg}`); }
+    assert.equal(calc(gpuRef, MODELS.find(m => m.id === 'qwen4_35'), 32768).fits, true);
+    const b = MODELS.find(m => m.id === 'bonsai25_27'); for (const q of QUANTS) { state.quant = q.id; assert.equal(qm(b).gb, b.gb); } state.quant = 'q4'; }
   // Llama 3.1 8B ist die LocalScore-Kalibrierung: RTX 4090 ≈ 123 tok/s Generierung, ≈ 10.313 tok/s Prompt
   { const r = calc({ kind: 'gpu', v: 'nvidia', mem: 24, eta: .6, bw: 1008, etaC: .5, tf: 330, pf: 1 }, MODELS.find(m => m.id === 'l31_8'), 4096);
     assert.ok(Math.abs(r.tg - 123) < 2, `Llama 3.1 8B tg ${r.tg}`); assert.ok(Math.abs(r.pp - 10313) < 1, `Llama 3.1 8B pp ${r.pp}`); }
@@ -86,7 +91,7 @@ for (const file of ['public/index.html', 'public/en/index.html']) {
   assert.ok(html.includes(`${LLMS.length} LLMs`));
   // ECI (Epoch AI): nur echte Epoch-Werte, innerhalb des eigenen Intervalls und unter dem Bestwert
   const withEci = MODELS.filter(m => m.benchmark);
-  assert.equal(withEci.length, 19);
+  assert.equal(withEci.length, 26);
   for (const m of withEci) {
     const b = m.benchmark;
     assert.ok(b.score > 0 && b.score < ECI_TOP.score && b.ci[0] <= b.score && b.score <= b.ci[1], `${m.id} ECI`);
@@ -98,4 +103,4 @@ for (const file of ['public/index.html', 'public/en/index.html']) {
   state.quant = 'q2'; close(eciOf(k3).adj, k3.benchmark.score * 0.92); assert.equal(eciOf(k3).est, true);
   state.quant = 'q4';
 }
-console.log('29 LLMs + 17 media models, Gemma models, filters, quantization, KV cache and fit boundaries passed for DE/EN.');
+console.log('52 LLMs + 17 media models, Gemma models, filters, quantization, KV cache and fit boundaries passed for DE/EN.');

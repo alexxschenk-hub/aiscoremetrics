@@ -125,7 +125,7 @@ td.num, th.num { text-align: right; }
 .price .edited { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .src { display: block; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .src.est { color: var(--warn); }
-.dots { display: flex; gap: 3px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-width: 249px; max-width: 361px; }
 .dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--muted); }
 .dot.on { background: var(--accent); border-color: var(--accent); }
 .dot.sel { outline: 2px solid var(--ink); outline-offset: 1px; }

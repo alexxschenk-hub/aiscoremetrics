@@ -155,7 +155,7 @@ td.num, th.num { text-align: right; }
 .price .edited { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .src { display: block; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .src.est { color: var(--warn); }
-.dots { display: flex; gap: 3px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-width: 249px; max-width: 361px; }
 .dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--muted); }
 .dot.on { background: var(--accent); border-color: var(--accent); }
 .dot.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -602,6 +602,8 @@ tbody tr:hover { background: var(--accent-soft); }
         </tbody>
       </table></div>
       <p>The tests use different settings and are only roughly comparable. Long context lowers the speed, MTP raises it.</p>
+      <p>Our calculator matches the measurements for the RTX 4090, DGX Spark and M5 Max to within about 10%. For the RTX 5090 its estimate of about 280 tok/s is far too high, so go by the measured value there.</p>
+      <p><a href="/en/#vs=4090,m5max,qwen4_35">Compare Qwen4 on the RTX 4090 and Mac Studio M5 Max in the calculator →</a></p>
     </section>
 
     <section class="panel" id="only-13-to-21-tok-s-in-ollama"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🐌</span><span>Only 13 to 21 tok/s in Ollama?</span></h2>
@@ -632,7 +634,7 @@ PARAMETER draft_num_predict 0</div>
     </section>
     
     <section class="panel" id="rechner"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🧮</span><span>Run the numbers yourself</span></h2>
-      <p>Qwen4-35B-A3B is not in the calculator yet. The closest match there is Qwen3.6 35B-A3B: same design, similar memory needs.</p>
+      <p>Qwen4 35B-A3B is now in the calculator, using the 4-bit UD-IQ4_XS build with the lookup table kept off the GPU. Check your own device and context there.</p>
       <div class="cta"><a class="pri" href="/en/#advisor">🧭 Start the buying advisor</a><a href="/en/">Open the calculator</a></div>
     </section>
     <section class="panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">📚</span><span>More articles</span></h2>

@@ -155,7 +155,7 @@ td.num, th.num { text-align: right; }
 .price .edited { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .src { display: block; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .src.est { color: var(--warn); }
-.dots { display: flex; gap: 3px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-width: 249px; max-width: 361px; }
 .dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--muted); }
 .dot.on { background: var(--accent); border-color: var(--accent); }
 .dot.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -602,6 +602,8 @@ tbody tr:hover { background: var(--accent-soft); }
         </tbody>
       </table></div>
       <p>Die Tests nutzen verschiedene Einstellungen und sind nur grob vergleichbar. Mit langem Kontext sinkt das Tempo, mit MTP steigt es.</p>
+      <p>Unser Rechner trifft die Messwerte für RTX 4090, DGX Spark und M5 Max auf etwa 10 % genau. Bei der RTX 5090 liegt er mit rund 280 tok/s deutlich zu hoch, dort zählt der Messwert.</p>
+      <p><a href="/#vs=4090,m5max,qwen4_35">Qwen4 auf RTX 4090 und Mac Studio M5 Max im Rechner vergleichen →</a></p>
     </section>
 
     <section class="panel" id="laeuft-es-in-ollama-nur-mit-13-bis-21-tok-s"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🐌</span><span>Läuft es in Ollama nur mit 13 bis 21 tok/s?</span></h2>
@@ -632,7 +634,7 @@ PARAMETER draft_num_predict 0</div>
     </section>
     
     <section class="panel" id="rechner"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">🧮</span><span>Selbst nachrechnen</span></h2>
-      <p>Qwen4-35B-A3B ist noch nicht im Rechner. Am nächsten kommt ihm dort Qwen3.6 35B-A3B: gleiche Bauart, ähnlicher Speicherbedarf.</p>
+      <p>Qwen4 35B-A3B ist jetzt im Rechner, mit der 4-Bit-Variante UD-IQ4_XS und ausgelagerter Tabelle. Prüfe dort dein eigenes Gerät und deinen Kontext.</p>
       <div class="cta"><a class="pri" href="/#berater">🧭 Kaufberater starten</a><a href="/">Zum Rechner</a></div>
     </section>
     <section class="panel"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">📚</span><span>Weitere Artikel</span></h2>

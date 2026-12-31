@@ -1,7 +1,7 @@
 <!-- { "key": "qwen4-hardware", "order": 1, "slug": "qwen4-35b-a3b-hardware", "icon": "🧠", "date": "2026-12-31",
   "title": "Qwen4-35B-A3B lokal: Welche Hardware reicht wirklich?",
   "desc": "Die 4-Bit-Datei von Qwen4-35B-A3B ist 35 GB groß und läuft trotzdem auf einer 24-GB-Karte. Speicherbedarf, Tokens/s und der Ollama-Fehler, der das Modell ausbremst.",
-  "cta": "Qwen4-35B-A3B ist noch nicht im Rechner. Am nächsten kommt ihm dort Qwen3.6 35B-A3B: gleiche Bauart, ähnlicher Speicherbedarf.",
+  "cta": "Qwen4 35B-A3B ist jetzt im Rechner, mit der 4-Bit-Variante UD-IQ4_XS und ausgelagerter Tabelle. Prüfe dort dein eigenes Gerät und deinen Kontext.",
   "icons": ["🗂️", "💾", "🚀", "🐌", "🛒", "🔎"] } -->
     <section class="panel">
       <p class="lead">Qwen4-35B-A3B ist seit Anfang Dezember 2026 frei verfügbar (Apache 2.0) und das erste offene Modell der Qwen4-Reihe. Die übliche 4-Bit-Datei ist rund 35 GB groß. Trotzdem reicht <strong>eine Grafikkarte mit 24 GB</strong>, denn ein Drittel der Datei muss gar nicht in den Grafikspeicher.</p>
@@ -48,6 +48,8 @@
         </tbody>
       </table></div>
       <p>Die Tests nutzen verschiedene Einstellungen und sind nur grob vergleichbar. Mit langem Kontext sinkt das Tempo, mit MTP steigt es.</p>
+      <p>Unser Rechner trifft die Messwerte für RTX 4090, DGX Spark und M5 Max auf etwa 10 % genau. Bei der RTX 5090 liegt er mit rund 280 tok/s deutlich zu hoch, dort zählt der Messwert.</p>
+      <p><a href="vs:4090,m5max,qwen4_35">Qwen4 auf RTX 4090 und Mac Studio M5 Max im Rechner vergleichen →</a></p>
     </section>
 
     <section>

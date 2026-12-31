@@ -1,4 +1,4 @@
-<!-- { "key": "5090-vs-m5-ultra", "order": 2, "slug": "rtx-5090-vs-mac-studio-m5-ultra", "icon": "⚔️", "date": "2026-10-28",
+<!-- { "key": "5090-vs-m5-ultra", "order": 2, "slug": "rtx-5090-vs-mac-studio-m5-ultra", "icon": "⚔️", "date": "2026-10-28", "updated": "2026-12-31",
   "title": "RTX 5090 vs Mac Studio M5 Ultra – Which Is Worth It for AI?",
   "desc": "RTX 5090 or Mac Studio M5 Ultra for local LLMs? Head-to-head on tokens/s, memory, wait time, image generation, power draw and price – with a clear recommendation.",
   "icons": ["📋", "⚡", "🐘", "🎨", "🔌", "✅"] } -->
@@ -28,6 +28,7 @@
       <div class="tablebox"><table>
         <thead><tr><th>Model</th><th class="num">RTX 5090</th><th class="num">M5 Ultra (64 GPU)</th></tr></thead>
         <tbody>
+          <tr><td>Muse Glimmer 1.5 – writing</td><td class="num">64 tok/s</td><td class="num">36 tok/s</td></tr>
           <tr><td>Qwen3.6 27B – writing</td><td class="num">62 tok/s</td><td class="num">35 tok/s</td></tr>
           <tr><td>Qwen3.6 27B – reading a 16k prompt</td><td class="num">≈ 4 s</td><td class="num">≈ 13 s</td></tr>
           <tr><td>Qwen3-Coder 30B-A3B – writing</td><td class="num">166 tok/s</td><td class="num">93 tok/s</td></tr>
@@ -44,7 +45,9 @@
       <div class="tablebox"><table>
         <thead><tr><th>Model (memory at 32k)</th><th class="num">RTX 5090</th><th class="num">M5 Ultra 96 GB</th></tr></thead>
         <tbody>
+          <tr><td>Qwen3-Coder-Next 80B-A3B (50 GB)</td><td class="num">doesn't fit</td><td class="num">149 tok/s</td></tr>
           <tr><td>Llama 3.3 70B (53 GB)</td><td class="num">doesn't fit</td><td class="num">13 tok/s</td></tr>
+          <tr><td>Mistral 5 Nano 95B-A7B (56 GB)</td><td class="num">doesn't fit</td><td class="num">82 tok/s</td></tr>
           <tr><td>gpt-oss-120b (66 GB)</td><td class="num">doesn't fit</td><td class="num">82 tok/s</td></tr>
           <tr><td>GLM-4.5-Air (71 GB)</td><td class="num">doesn't fit</td><td class="num">32 tok/s</td></tr>
           <tr><td>Qwen3.5 122B-A10B (78 GB)</td><td class="num">doesn't fit</td><td class="num">only with raised limit</td></tr>
@@ -66,6 +69,6 @@
 
     <section>
       <h2>Verdict: which is worth it?</h2>
-      <div class="verdict-box"><p><strong>RTX 5090</strong> if you work with models up to about 30B, care about short waits (coding agents), generate images or video, or train yourself. <strong>Mac Studio M5 Ultra</strong> if you want to run the big open models (70B, gpt-oss-120b, GLM-4.5-Air) locally – no single consumer graphics card can do that.</p></div>
+      <div class="verdict-box"><p><strong>RTX 5090</strong> if you work with models up to about 30B, care about short waits (coding agents), generate images or video, or train yourself. <strong>Mac Studio M5 Ultra</strong> if you want to run the big open models (70B, Mistral 5 Nano, gpt-oss-120b) locally – no single consumer graphics card can do that.</p></div>
       <p>If you only need large models occasionally, also look at the <a href="blog:dgx-spark">DGX Spark</a> or a Mac Studio with M5 Max.</p>
     </section>

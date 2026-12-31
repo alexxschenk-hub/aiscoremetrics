@@ -33,7 +33,7 @@
   "description": "RTX 5090 oder Mac Studio M5 Ultra für lokale LLMs? Direktvergleich bei Tokens/s, Speicher, Wartezeit, Bildgenerierung, Stromverbrauch und Preis – mit klarer Empfehlung.",
   "inLanguage": "de",
   "datePublished": "2026-10-28",
-  "dateModified": "2026-10-28",
+  "dateModified": "2026-12-31",
   "image": "https://aiscoremetrics.com/og-image.png",
   "url": "https://aiscoremetrics.com/blog/rtx-5090-vs-mac-studio-m5-ultra/",
   "mainEntityOfPage": "https://aiscoremetrics.com/blog/rtx-5090-vs-mac-studio-m5-ultra/",
@@ -155,7 +155,7 @@ td.num, th.num { text-align: right; }
 .price .edited { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
 .src { display: block; font-size: 11.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .src.est { color: var(--warn); }
-.dots { display: flex; gap: 3px; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-width: 249px; max-width: 361px; }
 .dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--muted); }
 .dot.on { background: var(--accent); border-color: var(--accent); }
 .dot.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -556,7 +556,7 @@ tbody tr:hover { background: var(--accent-soft); }
       </div>
     </div>
     <h1>RTX 5090 vs. Mac Studio M5 Ultra – was lohnt sich für KI?</h1>
-    <p class="post-meta"><time datetime="2026-10-28">28. Oktober 2026</time> · 3 Min. Lesezeit</p>
+    <p class="post-meta"><time datetime="2026-10-28">28. Oktober 2026</time> · aktualisiert am <time datetime="2026-12-31">31. Dezember 2026</time> · 3 Min. Lesezeit</p>
     <div class="page-top"><a class="back-btn" href="/blog/">← Alle Artikel</a><nav class="toc" aria-label="Inhalt"><span class="lab">Inhalt</span><a href="#die-eckdaten">Die Eckdaten</a><a href="#modelle-bis-32-gb-die-5090-ist-fast-doppelt-so-schnell">Modelle bis 32 GB: Die 5090 ist fast doppelt so schnell</a><a href="#grosse-modelle-hier-gewinnt-nur-der-mac">Große Modelle: Hier gewinnt nur der Mac</a><a href="#bilder-und-videos">Bilder und Videos</a><a href="#strom-lautstaerke-alltag">Strom, Lautstärke, Alltag</a><a href="#fazit-was-lohnt-sich">Fazit: Was lohnt sich?</a></nav></div>
   </header>
   <main class="page-body blog">
@@ -584,6 +584,7 @@ tbody tr:hover { background: var(--accent-soft); }
       <div class="tablebox"><table>
         <thead><tr><th>Modell</th><th class="num">RTX 5090</th><th class="num">M5 Ultra (64 GPU)</th></tr></thead>
         <tbody>
+          <tr><td>Muse Glimmer 1.5 – Schreiben</td><td class="num">64 tok/s</td><td class="num">36 tok/s</td></tr>
           <tr><td>Qwen3.6 27B – Schreiben</td><td class="num">62 tok/s</td><td class="num">35 tok/s</td></tr>
           <tr><td>Qwen3.6 27B – 16k-Prompt einlesen</td><td class="num">≈ 4 s</td><td class="num">≈ 13 s</td></tr>
           <tr><td>Qwen3-Coder 30B-A3B – Schreiben</td><td class="num">166 tok/s</td><td class="num">93 tok/s</td></tr>
@@ -599,7 +600,9 @@ tbody tr:hover { background: var(--accent-soft); }
       <div class="tablebox"><table>
         <thead><tr><th>Modell (Speicherbedarf bei 32k)</th><th class="num">RTX 5090</th><th class="num">M5 Ultra 96 GB</th></tr></thead>
         <tbody>
+          <tr><td>Qwen3-Coder-Next 80B-A3B (50 GB)</td><td class="num">passt nicht</td><td class="num">149 tok/s</td></tr>
           <tr><td>Llama 3.3 70B (53 GB)</td><td class="num">passt nicht</td><td class="num">13 tok/s</td></tr>
+          <tr><td>Mistral 5 Nano 95B-A7B (56 GB)</td><td class="num">passt nicht</td><td class="num">82 tok/s</td></tr>
           <tr><td>gpt-oss-120b (66 GB)</td><td class="num">passt nicht</td><td class="num">82 tok/s</td></tr>
           <tr><td>GLM-4.5-Air (71 GB)</td><td class="num">passt nicht</td><td class="num">32 tok/s</td></tr>
           <tr><td>Qwen3.5 122B-A10B (78 GB)</td><td class="num">passt nicht</td><td class="num">nur mit angehobenem Limit</td></tr>
@@ -618,7 +621,7 @@ tbody tr:hover { background: var(--accent-soft); }
     </section>
 
     <section class="panel" id="fazit-was-lohnt-sich"><h2 class="sec-h"><span class="sec-ico" aria-hidden="true">✅</span><span>Fazit: Was lohnt sich?</span></h2>
-      <div class="verdict-box"><p><strong>RTX 5090</strong>, wenn du mit Modellen bis etwa 30B arbeitest, viel Wert auf kurze Wartezeiten legst (Coding-Agenten), Bilder oder Videos generierst oder selbst trainierst. <strong>Mac Studio M5 Ultra</strong>, wenn du die großen offenen Modelle (70B, gpt-oss-120b, GLM-4.5-Air) lokal nutzen willst – das geht mit keiner einzelnen Consumer-Grafikkarte.</p></div>
+      <div class="verdict-box"><p><strong>RTX 5090</strong>, wenn du mit Modellen bis etwa 30B arbeitest, viel Wert auf kurze Wartezeiten legst (Coding-Agenten), Bilder oder Videos generierst oder selbst trainierst. <strong>Mac Studio M5 Ultra</strong>, wenn du die großen offenen Modelle (70B, Mistral 5 Nano, gpt-oss-120b) lokal nutzen willst – das geht mit keiner einzelnen Consumer-Grafikkarte.</p></div>
       <p>Wer nur gelegentlich große Modelle braucht, sollte sich auch den <a href="/blog/dgx-spark-vs-mac-studio/">DGX Spark</a> oder einen Mac Studio mit M5 Max ansehen.</p>
     </section>
     
