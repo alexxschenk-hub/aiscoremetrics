@@ -160,7 +160,7 @@ const PAGES = [
   { key: "imprint", icons: ["🏢", "📇", "🧭"], legal: true,
     de: { slug: "impressum", file: "impressum", title: "Impressum", desc: "Impressum und Offenlegung von AI Score Metrics." },
     en: { slug: "en/legal-notice", file: "legal-notice", title: "Legal notice", desc: "Legal notice and disclosure for AI Score Metrics." } },
-  { key: "privacy", icons: ["👤", "🌐", "💾", "📊", "🔗", "⚖️"], legal: true,
+  { key: "privacy", icons: ["👤", "🌐", "📈", "💾", "📊", "🔗", "⚖️"], legal: true,
     de: { slug: "datenschutz", file: "datenschutz", title: "Datenschutz", desc: "Welche Daten AI Score Metrics verarbeitet und welche Rechte du hast." },
     en: { slug: "en/privacy", file: "privacy", title: "Privacy", desc: "Which data AI Score Metrics processes and what rights you have." } },
   { key: "about", icons: ["ℹ️", "🧮"],
